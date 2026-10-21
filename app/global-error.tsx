@@ -1,0 +1,2 @@
+"use client";
+export default function GlobalError({reset}:{error:Error&{digest?:string};reset:()=>void}){return <html lang="ru"><body><main className="grid min-h-screen place-items-center bg-cream px-5 text-espresso"><div><p className="eyebrow">QAZBEK’S COFFEE</p><h1 className="mt-5 text-5xl font-semibold">Не удалось открыть страницу</h1><p className="mt-4 text-body-muted">Попробуйте ещё раз. Публичная страница не зависит от входа администратора.</p><button className="button mt-8" onClick={reset}>Повторить</button></div></main></body></html>}

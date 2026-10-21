@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.vercel/
+.tools/
+.qa/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Резерв старого локального хранилища не входит в репозиторий.
+data/
+__pycache__/
+
+# Локальные установочные архивы.
+node-v*-win-x64.zip
+SHASUMS256.txt
