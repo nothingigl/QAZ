@@ -1,9 +1,8 @@
-import { Logo } from "@/components/logo";
 import { Navigation } from "@/components/navigation";
-import { pageCopy,ui } from "@/lib/content";
-import type { Locale,SiteSettings } from "@/types/database";
-export function Header({locale,settings}:{locale:Locale;settings:SiteSettings}){
- const copy=ui[locale],extra=pageCopy[locale];
- const links=[[`/${locale}`,copy.nav[0]],[`/${locale}/menu`,copy.nav[1]],[`/${locale}/founder`,extra.founder],[`/${locale}/training`,extra.training],[`/${locale}/contact`,copy.nav[3]]];
- return <Navigation socialLinks={[settings.instagram_url,settings.map_url]} locale={locale} links={links} extra={{menu:extra.menu,close:extra.close,languages:extra.languages}} logo={<Logo locale={locale}/>}/>;
+import { site,ui } from "@/lib/content";
+import type { Locale,Page } from "@/types/content";
+export function Header({locale,page}:{locale:Locale;page:Page}) {
+  const copy=ui[locale];
+  const links=[[`/${locale}`,copy.home],[`/${locale}/founder`,copy.founder],[`/${locale}/menu`,copy.menu],[`/${locale}/training`,copy.training],[`/${locale}/contact`,copy.contact]];
+  return <Navigation current={`/${locale}${page==="home"?"":`/${page}`}`} locale={locale} links={links} labels={{menu:copy.menu,close:copy.close,languages:copy.languages,route:copy.find}} map={site.contacts.map}/>;
 }

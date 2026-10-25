@@ -1,22 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { trapFocus } from "@/lib/focus";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { loopFocus } from "@/lib/dialog";
+import { useEffect,useRef,useState } from "react";
+import type { Locale } from "@/types/content";
 
-
-import type { Locale } from "@/types/database";
-
-const languageNames:Record<Locale,string>={kk:"Қазақша",ru:"Русский",en:"English",tr:"Türkçe"};
-
-export function Navigation({locale,links,extra,logo,socialLinks}:{socialLinks:string[];locale:Locale;links:string[][];extra:{menu:string;close:string;languages:string};logo:React.ReactNode}){
-  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false);
-  const closeRef=useRef<HTMLButtonElement>(null),triggerRef=useRef<HTMLButtonElement>(null);
-  const pathname=usePathname(),router=useRouter();
-  const locales:Locale[]=["kk","ru","en","tr"];
-  useEffect(()=>{const onScroll=()=> { setScrolled(scrollY>24); };onScroll();addEventListener("scroll",onScroll,{passive:true});return()=> { removeEventListener("scroll",onScroll); }},[]);
-  useEffect(()=>{if(!open)return;const previous=document.body.style.overflow;document.body.style.overflow="hidden";closeRef.current?.focus();const onKey=(event:KeyboardEvent)=>{trapFocus(event,document.querySelector(".menu-drawer"));if(event.key==="Escape")setOpen(false)};addEventListener("keydown",onKey);return()=>{document.body.style.overflow=previous;removeEventListener("keydown",onKey);triggerRef.current?.focus()}},[open]);
-  const changeLanguage=(next:string)=>{const segments=pathname.split("/");segments[1]=next;router.push(segments.join("/")||`/${next}`)};
-  return <header className={`site-header ${scrolled?"is-scrolled":""}`}><div className="container flex min-h-20 items-center justify-between gap-4">{logo}<nav className="desktop-nav" aria-label={extra.menu}>{links.map(([href,label])=><Link key={href} href={href} aria-current={pathname===href?"page":undefined}>{label}</Link>)}</nav><div className="flex items-center gap-2"><label className="language-select"><span className="sr-only">{extra.languages}</span><select value={locale} onChange={(event)=> { changeLanguage(event.target.value); }}>{locales.map((item)=><option key={item} value={item}>{languageNames[item]}</option>)}</select></label><button ref={triggerRef} className="menu-trigger" aria-label={extra.menu} aria-expanded={open} aria-controls="site-menu" onClick={()=> { setOpen(true); }}><span>{extra.menu}</span><b aria-hidden>☰</b></button></div></div>{open&&<div className="menu-layer"><button className="menu-backdrop" aria-label={extra.close} onClick={()=> { setOpen(false); }}/><aside id="site-menu" className="menu-drawer" aria-modal="true" role="dialog" aria-label={extra.menu}><button ref={closeRef} className="menu-close" onClick={()=> { setOpen(false); }}>{extra.close} <span aria-hidden>×</span></button><nav>{links.map(([href,label],index)=><Link key={href} href={href} onClick={()=> { setOpen(false); }}><span>0{index+1}</span>{label}</Link>)}</nav><div className="menu-social">{socialLinks[0]&&<a href={socialLinks[0]} target="_blank" rel="noopener noreferrer">Instagram ↗</a>}{socialLinks[1]&&<a href={socialLinks[1]} target="_blank" rel="noopener noreferrer">2GIS ↗</a>}</div></aside></div>}</header>;
+const languages={ru:"Русский",kk:"Қазақша",en:"English",tr:"Türkçe"};
+export function Navigation({locale,links,labels,map,current}:{locale:Locale;links:string[][];labels:{menu:string;close:string;languages:string;route:string};map:string;current:string}) {
+  const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null);
+  const [open,setOpen]=useState(false);
+  useEffect(()=>{
+    if(!open)return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow="hidden";dialog.current?.showModal();
+    return()=>{dialog.current?.close();document.body.style.overflow=previous;trigger.current?.focus();};
+  },[open]);
+  function changeLanguage(language:string){const parts=location.pathname.split("/");parts[1]=language;location.assign(parts.join("/"));}
+  return <header className="site-header"><a href={`/${locale}`} className="brand" aria-label="QAZBEK’S COFFEE"><Image src="/logo.jpg" alt="" width={44} height={44}/><span>QAZBEK’S{" "}<small>COFFEE</small></span></a><nav className="desktop-nav" aria-label={labels.menu}>{links.map(([href,label])=><a key={href} href={href} aria-current={href===current?"page":undefined}>{label}</a>)}</nav><div className="header-actions"><label className="language-select"><span className="sr-only">{labels.languages}</span><select value={locale} onChange={(event)=>{changeLanguage(event.target.value);}}>{Object.entries(languages).map(([language,name])=><option value={language} key={language}>{name}</option>)}</select></label><a className="button header-route" href={map} target="_blank" rel="noopener noreferrer">{labels.route} ↗</a><button ref={trigger} className="menu-trigger" aria-label={labels.menu} aria-expanded={open} aria-haspopup="dialog" onClick={()=>{setOpen(true);}}><span aria-hidden>☰</span></button></div><dialog ref={dialog} className="menu-dialog" onKeyDown={(event)=>{loopFocus(event,()=>{setOpen(false);});}} aria-label={labels.menu} onCancel={()=>{setOpen(false);}} onClick={(event)=>{if(event.target===event.currentTarget)setOpen(false);}}><div className="menu-inner"><button className="menu-close" onClick={()=>{setOpen(false);}}>{labels.close} ×</button><nav>{links.map(([href,label],index)=><a key={href} href={href} onClick={()=>{setOpen(false);}}><span>0{index+1}</span>{label}</a>)}</nav><a href={map} target="_blank" rel="noopener noreferrer" className="button button-light">{labels.route} ↗</a></div></dialog></header>;
 }

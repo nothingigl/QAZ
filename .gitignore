@@ -1,5 +1,10 @@
 node_modules/
 .next/
+out/
+/public/images/*-480.webp
+/public/images/*-960.webp
+/public/images/*-strip.webp
+/public/images/brand-96.webp
 .vercel/
 .tools/
 .qa/

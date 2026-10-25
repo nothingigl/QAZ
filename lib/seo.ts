@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { getPublicContent } from "@/lib/data";
-import { isLocale, locales, localized, storageUrl, pageCopy, ui } from "@/lib/content";
+import { localized,site,ui } from "@/lib/content";
+import { locales,type Locale,type Page } from "@/types/content";
 
-export async function pageMetadata(locale: string, page = ""): Promise<Metadata> {
-  if (!isLocale(locale)) return {};
-  const { settings } = await getPublicContent();
-  const names = { "": localized(settings.seo_title, locale), menu: ui[locale].menu, founder: pageCopy[locale].founder, story: pageCopy[locale].founder, training: localized(settings.training_title, locale), contact: ui[locale].contact };
-  const overrides=settings.page_seo[(page==="story"?"founder":page||"home") as keyof typeof settings.page_seo];
-  const title = localized(overrides.title,locale) || names[page as keyof typeof names] || localized(settings.seo_title, locale);
-  const description = localized(overrides.description,locale) || (page === "training" ? localized(settings.training_body, locale).slice(0, 240) : localized(settings.seo_description, locale));
-  const path = `/${locale}${page ? `/${page}` : ""}`;
-  return { title, description, alternates: { canonical: path, languages: Object.fromEntries(locales.map((language) => [language, `/${language}${page ? `/${page}` : ""}`])) }, openGraph: { title, description, url: path, locale, images: [storageUrl(settings.og_image_path)??"/logo.jpg"] }, twitter: { card: "summary", title, description, images: [storageUrl(settings.og_image_path)??"/logo.jpg"] } };
+const configuredUrl=process.env.NEXT_PUBLIC_SITE_URL?.trim();
+export const metadata:Metadata={
+  metadataBase:new URL(configuredUrl?.length?configuredUrl:"http://localhost:3000"),
+  title:{default:site.name,template:`%s · ${site.name}`},
+  description:site.slogan.ru,icons:{icon:"/images/brand-96.webp"},
+};
+export function pageMetadata(locale:Locale,page:Page="home"):Metadata {
+  const copy=ui[locale],title=page==="home"?site.name:copy[page],path=`/${locale}${page==="home"?"":`/${page}`}`;
+  const description=page==="training"?localized(site.training.body,locale):localized(site.intro,locale);
+  return {title:page==="home"?{absolute:title}:title,description,alternates:{canonical:path,languages:Object.fromEntries(locales.map((language)=>[language,`/${language}${page==="home"?"":`/${page}`}`]))},openGraph:{title,description,url:path,type:"website",images:[site.photos.hero.src]},twitter:{card:"summary_large_image",title,description,images:[site.photos.hero.src]}};
 }
