@@ -1,3 +1,4 @@
+import { providedPhotos } from "@/lib/provided-photos";
 import type { Locale, LocalizedText, MenuItem, SiteSettings } from "@/types/database";
 export const locales = ["ru", "kk", "en", "tr"] as const;
 export const defaultLocale: Locale = locales.includes(process.env.NEXT_PUBLIC_DEFAULT_LOCALE as Locale) ? process.env.NEXT_PUBLIC_DEFAULT_LOCALE as Locale : "ru";
@@ -12,17 +13,17 @@ export const fallbackSettings: SiteSettings = {
   blocks: Object.fromEntries(["founder","drinks","gallery","training","reviews","contact"].map((key,index)=>[key,{title:emptyLocalized(),enabled:true,order:index}])) as SiteSettings["blocks"],
   page_seo: Object.fromEntries(["home","founder","training","menu","contact"].map((key)=>[key,{title:emptyLocalized(),description:emptyLocalized()}])) as SiteSettings["page_seo"],
   training_details:Object.fromEntries(["program","duration","cost","faq"].map((key)=>[key,emptyLocalized()])) as SiteSettings["training_details"],
-  og_image_path:null,og_alt:emptyLocalized(),
+  og_image_path:providedPhotos.hero.path,og_alt:providedPhotos.hero.alt,
   latitude:null,longitude:null,
   id: 1, address: "", hours: "", phone: "", whatsapp: "", map_url: "https://go.2gis.com/ismFT",
   instagram_url: "https://www.instagram.com/qazbeks_coffee?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw==",
   founder_instagram_url: "https://www.instagram.com/barista_kazybek?utm_source=ig_web_button_share_sheet&mdxt=ZDNlZDc0MzIxNw==",
   slogan: { ...emptyLocalized(), ru: fixedRussianSlogan }, story: { ...emptyLocalized(), ru: verifiedStory },
   hero_description: { ...emptyLocalized(), ru: "Классические напитки, точность приготовления и человеческое отношение." },
-  hero_image_path: null, hero_alt: emptyLocalized(), founder_image_path: null, founder_alt: emptyLocalized(),
+  hero_image_path: providedPhotos.hero.path, hero_alt: providedPhotos.hero.alt, founder_image_path: providedPhotos.founder.path, founder_alt: providedPhotos.founder.alt,
   training_title: { ...emptyLocalized(), ru: "Обучение профессии бариста" },
   training_body: { ...emptyLocalized(), ru: "Қазыбек обучает молодых людей профессии бариста. Подробности обучения публикуются только после подтверждения." },
-  training_image_path: null, training_alt: emptyLocalized(),
+  training_image_path: providedPhotos.training.path, training_alt: providedPhotos.training.alt,
   seo_title: { ...emptyLocalized(), ru: "QAZBEK’S COFFEE" }, seo_description: { ...emptyLocalized(), ru: "QAZBEK’S COFFEE — искусство в каждой чашке." },
   updated_at: "2026-10-20T00:00:00.000Z",
 };
@@ -34,8 +35,8 @@ export const ui = {
 } as const;
 export function isLocale(value:string):value is Locale{return locales.includes(value as Locale)}
 export function localized(value:LocalizedText,locale:Locale):string{return value[locale]||value.ru}
-export function imageUrl(item:MenuItem,baseUrl=process.env.NEXT_PUBLIC_SUPABASE_URL):string|null{return item.image_path&&baseUrl?`${baseUrl.replace(/\/$/,"")}/storage/v1/object/public/menu-images/${item.image_path}`:null}
-export function storageUrl(path:string|null,baseUrl=process.env.NEXT_PUBLIC_SUPABASE_URL):string|null{return path&&baseUrl?`${baseUrl.replace(/\/$/,"")}/storage/v1/object/public/menu-images/${path}`:null}
+export function imageUrl(item:MenuItem,baseUrl=process.env.NEXT_PUBLIC_SUPABASE_URL):string|null{return storageUrl(item.image_path,baseUrl)}
+export function storageUrl(path:string|null,baseUrl=process.env.NEXT_PUBLIC_SUPABASE_URL):string|null{return path&&/^\/images\/[a-z0-9-]+\.webp$/.test(path)?path:path&&baseUrl?`${baseUrl.replace(/\/$/,"")}/storage/v1/object/public/menu-images/${path}`:null}
 
 export const pageCopy = {
   ru:{find:"Найти нас",founder:"История Қазыбека",culture:"Классика. Качество. Внимание к деталям.",gallery:"Жизнь кофейни",training:"Обучение бариста",trainingLink:"Подробнее об обучении",reviews:"Отзывы гостей",reviews2gis:"Посмотреть отзывы в 2ГИС",route:"Построить маршрут",openImage:"Открыть изображение",close:"Закрыть",previous:"Предыдущее",next:"Следующее",menu:"Меню",languages:"Выбрать язык"},

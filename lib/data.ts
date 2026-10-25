@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { unstable_noStore as noStore } from "next/cache";
+import { providedGallery } from "@/lib/provided-photos";
 import { fallbackSettings } from "@/lib/content";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { GalleryItem, MenuItem, Review, SiteSettings } from "@/types/database";
@@ -12,7 +13,7 @@ export interface PublicContent {
   source: "supabase" | "fallback";
 }
 
-const fallback: PublicContent = { settings: fallbackSettings, items: [], gallery: [], reviews: [], source: "fallback" };
+const fallback: PublicContent = { settings: fallbackSettings, items: [], gallery: providedGallery, reviews: [], source: "fallback" };
 
 export const getPublicContent = cache(async (): Promise<PublicContent> => {
   noStore();

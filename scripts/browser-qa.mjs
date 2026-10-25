@@ -22,7 +22,7 @@ try{
  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject,timer:setTimeout(()=>reject(Error(`Timeout: ${method}`)),15000)});socket.send(JSON.stringify({id,method,params}));});
  const evaluate=async(expression)=>{const result=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
  const wait=async(expression)=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await sleep(50);}throw Error(`Condition failed: ${expression}`);};
- const navigate=async(path)=>{await call('Page.navigate',{url:base+path});await wait(`document.readyState==='complete'&&location.pathname===${JSON.stringify(path)}`);await evaluate('document.fonts.ready');await sleep(650);};
+ const navigate=async(path)=>{await call('Page.navigate',{url:base+path});await wait(`document.readyState==='complete'&&(location.pathname===${JSON.stringify(path)}||(${JSON.stringify(path)}==="/admin"&&location.pathname==="/admin/login"))`);await evaluate('document.fonts.ready');await sleep(650);};
  await call('Runtime.enable');await call('Page.enable');await mkdir('.qa',{recursive:true});
  for(const locale of ['ru','kk','en','tr']){
   for(const width of [320,375,430,768,1024,1440,1920]){
