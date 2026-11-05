@@ -1,6 +1,47 @@
+import React from "react";
 import { notFound } from "next/navigation";
-import { PublicPage } from "@/components/public-page";
-import { isLocale } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}){const {locale}=await params;return isLocale(locale)?pageMetadata(locale):{};}
-export default async function Home({params}:{params:Promise<{locale:string}>}){const {locale}=await params;if(!isLocale(locale))notFound();return <PublicPage locale={locale}/>;}
+import { Locale } from "@/content/translations";
+import Hero from "@/components/hero";
+import Founder from "@/components/founder";
+import Culture from "@/components/culture";
+import Gallery from "@/components/gallery";
+import TrainingTeaser from "@/components/training-teaser";
+import Reviews from "@/components/reviews";
+import Contacts from "@/components/contacts";
+
+interface PageProps {
+  params: Promise<{
+    locale: string;
+  }>;
+}
+
+export function generateStaticParams() {
+  return [
+    { locale: "ru" },
+    { locale: "kk" },
+    { locale: "en" },
+    { locale: "tr" },
+  ];
+}
+
+export default async function HomePage({ params }: PageProps) {
+  const { locale } = await params;
+
+  if (!["ru", "kk", "en", "tr"].includes(locale)) {
+    notFound();
+  }
+
+  const currentLocale = locale as Locale;
+
+  return (
+    <>
+      <Hero locale={currentLocale} />
+      <Founder locale={currentLocale} />
+      <Culture locale={currentLocale} />
+      <Gallery locale={currentLocale} />
+      <TrainingTeaser locale={currentLocale} />
+      <Reviews locale={currentLocale} />
+      <Contacts locale={currentLocale} />
+    </>
+  );
+}

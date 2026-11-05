@@ -1,19 +1,22 @@
-export const dynamic="force-static";
-import type { MetadataRoute } from "next";
-import { locales } from "@/lib/content";
-
-function siteUrl() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  return configured && /^https?:\/\//i.test(configured) ? configured.replace(/\/$/, "") : "http://localhost:3000";
-}
+import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/menu", "/founder", "/training", "/contact"];
-  return locales.flatMap((locale) => pages.map((page) => ({
-    url: `${siteUrl()}/${locale}${page}`,
-    lastModified: new Date(),
-    changeFrequency: page === "/menu" ? "weekly" as const : "monthly" as const,
-    priority: page === "" ? 1 : 0.8,
-    alternates: { languages: Object.fromEntries(locales.map((language) => [language, `${siteUrl()}/${language}${page}`])) },
-  })));
+  const baseUrl = "https://qazbekscoffee.kz";
+  const locales = ["ru", "kk", "en", "tr"];
+  const routes = ["", "/story", "/training"];
+
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const locale of locales) {
+    for (const route of routes) {
+      entries.push({
+        url: `${baseUrl}/${locale}${route}`,
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: route === "" ? 1.0 : 0.8,
+      });
+    }
+  }
+
+  return entries;
 }
