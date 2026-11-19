@@ -34,13 +34,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        /* Strictly 2 fonts across the entire site:
-           1) Display (Playfair Display) for headings & brand wordmarks
+        /* Strictly 2 fonts across the entire site (full RU/KK/EN/TR support):
+           1) Display (Cormorant Garamond) for headings & brand wordmarks
            2) Body (Manrope) for all other text including numbers/labels */
-        display: ["var(--font-playfair)", "Georgia", "serif"],
-        serif: ["var(--font-playfair)", "Georgia", "serif"],
-        sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
-        mono: ["var(--font-manrope)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        serif: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-body)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         editorial: "0 20px 40px -15px rgba(27, 23, 19, 0.08)",
