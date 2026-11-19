@@ -69,7 +69,7 @@ export default function Gallery({ locale }: GalleryProps) {
         {/* Section Heading & Category Filters */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
           <div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-espresso uppercase leading-[1.05]">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-espresso uppercase leading-[1.08]">
               {t.gallery.headline}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-espresso/70 max-w-xl">

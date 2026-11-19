@@ -34,24 +34,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: [
-          "var(--font-manrope)",
-          "system-ui",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Arial",
-          "sans-serif",
-        ],
-        serif: [
-          "var(--font-playfair)",
-          "Georgia",
-          "Cambria",
-          "Times New Roman",
-          "serif",
-        ],
+        /* Strictly 2 fonts across the entire site:
+           1) Display (Playfair Display) for headings & brand wordmarks
+           2) Body (Manrope) for all other text including numbers/labels */
+        display: ["var(--font-playfair)", "Georgia", "serif"],
+        serif: ["var(--font-playfair)", "Georgia", "serif"],
+        sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
+        mono: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         editorial: "0 20px 40px -15px rgba(27, 23, 19, 0.08)",

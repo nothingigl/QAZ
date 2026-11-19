@@ -63,7 +63,7 @@ export default function Hero({ locale }: HeroProps) {
         <div className="relative my-auto py-4 md:py-8">
           {/* Layer 1: Giant Display Typography */}
           <div className="select-none pointer-events-none">
-            <h1 className="font-sans font-extrabold tracking-tighter text-espresso uppercase leading-[0.88] text-[14vw] sm:text-[12.5vw] md:text-[10vw] lg:text-[8.25rem]">
+            <h1 className="font-display font-bold tracking-tight text-espresso uppercase leading-[0.94] text-[13vw] sm:text-[11.5vw] md:text-[9.2vw] lg:text-[7.5rem]">
               <span className="block text-espresso/95">
                 {t.hero.headlinePart1}
               </span>
@@ -135,7 +135,7 @@ export default function Hero({ locale }: HeroProps) {
             <p className="text-base sm:text-lg text-espresso/85 leading-relaxed font-normal">
               {t.hero.supporting}
             </p>
-            <p className="text-sm font-serif italic text-gold-dark flex items-center gap-2">
+            <p className="text-sm font-sans font-medium text-gold-dark flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
               <span>{t.hero.craftNote}</span>
             </p>

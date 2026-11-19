@@ -82,7 +82,7 @@ export default function Founder({ locale }: FounderProps) {
                       <span className="text-[10px] font-mono tracking-widest uppercase text-gold-light block">
                         FOUNDER & HEAD BARISTA
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
                         {siteConfig.founder}
                       </h3>
                     </div>
@@ -116,7 +116,7 @@ export default function Founder({ locale }: FounderProps) {
 
             {/* Right Column: Founder Narrative & Authentic Story */}
             <div className="lg:col-span-6 space-y-6 lg:pl-6">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-espresso uppercase leading-[1.05]">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-espresso uppercase leading-[1.08]">
                 {t.founderTeaser.headline}
               </h2>
 

@@ -81,7 +81,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
               <span>{t.storyPage.heroTag}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-espresso uppercase leading-[1.02]">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-espresso uppercase leading-[1.06]">
               {t.storyPage.heroHeadline}
             </h1>
 
@@ -131,7 +131,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
             <span className="text-xs font-mono uppercase tracking-widest text-gold block mb-2">
               FOUNDING ETHOS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold uppercase text-espresso tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-espresso tracking-tight">
               {extra.principlesHeading}
             </h2>
           </div>

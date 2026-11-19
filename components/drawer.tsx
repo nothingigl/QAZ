@@ -66,10 +66,10 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-sm tracking-wider uppercase text-espresso">
+                <span className="font-display font-bold text-sm tracking-wider uppercase text-espresso">
                   QAZBEK’S COFFEE
                 </span>
-                <span className="text-[10px] text-espresso/50 tracking-widest font-mono uppercase">
+                <span className="text-[10px] text-espresso/50 tracking-widest uppercase">
                   EST. 2024
                 </span>
               </div>

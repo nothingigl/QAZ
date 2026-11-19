@@ -12,7 +12,11 @@ body {
   background-color: #F5F0E7;
   color: #29241E;
   overflow-x: hidden;
-  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+h1, h2 {
+  font-family: var(--font-playfair), Georgia, serif;
 }
 
 /* Defer off-screen rendering cost for heavy below-the-fold sections */

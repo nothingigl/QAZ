@@ -27,7 +27,7 @@ export default function Reviews({ locale }: ReviewsProps) {
 
         <Reveal>
           <div className="max-w-3xl">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-espresso uppercase leading-[1.05] mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-espresso uppercase leading-[1.08] mb-4">
               {t.reviews.headline}
             </h2>
             <p className="text-sm sm:text-base text-espresso/70 leading-relaxed mb-8">

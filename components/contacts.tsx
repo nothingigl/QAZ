@@ -70,7 +70,7 @@ export default function Contacts({ locale }: ContactsProps) {
             {/* Left Column: Contacts Information */}
             <div className="lg:col-span-6 space-y-8">
               <div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-espresso uppercase leading-[1.05]">
+                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-espresso uppercase leading-[1.08]">
                   {t.contacts.headline}
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-espresso/70 leading-relaxed">
@@ -204,7 +204,7 @@ export default function Contacts({ locale }: ContactsProps) {
                 <div className="p-6 sm:p-8 text-white space-y-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight">
                         QAZBEK’S COFFEE
                       </h3>
                       <p className="text-xs text-white/70 mt-1 font-mono">

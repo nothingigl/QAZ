@@ -60,7 +60,7 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
             <span>{t.trainingPage.heroTag}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-espresso uppercase leading-[1.02] mb-6">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-espresso uppercase leading-[1.06] mb-6">
             {t.trainingPage.heroHeadline}
           </h1>
 
@@ -76,7 +76,7 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
               <Target className="w-4 h-4" />
               <span>{formatBadges[currentLocale]}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-espresso tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-espresso tracking-tight">
               {t.trainingPage.formatTitle}
             </h2>
             <p className="text-sm sm:text-base text-espresso/80 leading-relaxed">
@@ -103,7 +103,7 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
             <span className="text-xs font-mono uppercase tracking-widest text-gold block mb-2">
               CURRICULUM
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold uppercase text-espresso tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-espresso tracking-tight">
               {t.trainingPage.modulesTitle}
             </h2>
           </div>

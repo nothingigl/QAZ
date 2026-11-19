@@ -46,10 +46,10 @@ export default function Footer({ locale }: FooterProps) {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-base tracking-wider uppercase">
+                <span className="font-display font-bold text-base tracking-wider uppercase">
                   QAZBEK’S COFFEE
                 </span>
-                <span className="text-[10px] text-gold font-mono tracking-widest uppercase">
+                <span className="text-[10px] text-gold tracking-widest uppercase">
                   EST. 2024 · KAZAKHSTAN
                 </span>
               </div>
@@ -175,7 +175,7 @@ export default function Footer({ locale }: FooterProps) {
 
         {/* Oversized Brand Statement for Signature Recall */}
         <div className="py-12 md:py-16 text-center select-none overflow-hidden">
-          <span className="font-sans font-extrabold tracking-tighter text-[#FAF7F2]/10 uppercase text-[11.5vw] md:text-[10vw] lg:text-[9rem] leading-none block whitespace-nowrap">
+          <span className="font-display font-bold tracking-tight text-[#FAF7F2]/10 uppercase text-[11vw] md:text-[9.5vw] lg:text-[8.5rem] leading-none block whitespace-nowrap">
             QAZBEK’S COFFEE
           </span>
         </div>

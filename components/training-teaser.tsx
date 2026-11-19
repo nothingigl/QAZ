@@ -38,7 +38,7 @@ export default function TrainingTeaser({ locale }: TrainingTeaserProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Column: Information & Practical Highlights */}
             <div className="lg:col-span-7 space-y-6">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-espresso uppercase leading-[1.05]">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-espresso uppercase leading-[1.08]">
                 {t.trainingTeaser.headline}
               </h2>
 

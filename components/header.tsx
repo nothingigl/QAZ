@@ -117,7 +117,7 @@ export default function Header({ locale }: HeaderProps) {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-sans font-bold text-base md:text-lg tracking-wider text-espresso uppercase leading-tight group-hover:text-gold transition-colors">
+              <span className="font-display font-bold text-base md:text-lg tracking-wider text-espresso uppercase leading-tight group-hover:text-gold transition-colors">
                 QAZBEK’S COFFEE
               </span>
               <span className="text-[10px] tracking-widest text-[#29241E]/60 uppercase font-medium">
