@@ -24,45 +24,45 @@ export default function Contacts({ locale }: ContactsProps) {
   return (
     <section
       id="contacts"
-      className="cv-auto py-20 md:py-32 bg-[#F5F0E7] border-t border-[#29241E]/10"
+      className="cv-auto py-12 sm:py-16 md:py-28 bg-[#F5F0E7] border-t border-[#29241E]/10"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-5 md:mb-6">
           <span className="tabular-nums text-xs font-bold text-gold tracking-widest">
             {t.contacts.sectionNum}
           </span>
           <span className="w-8 h-[1px] bg-gold/50" />
-          <span className="text-xs uppercase font-bold tracking-widest text-espresso/60">
+          <span className="text-[11px] sm:text-xs uppercase font-bold tracking-widest text-espresso/60">
             {t.contacts.sectionTag}
           </span>
         </div>
 
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
             {/* Left Column: Contacts Information */}
-            <div className="lg:col-span-6 space-y-8">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
               <div>
-                <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
+                <h2 className="text-2xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
                   {t.contacts.headline}
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-espresso/75 leading-relaxed font-normal">
+                <p className="mt-2 sm:mt-3 text-[14px] sm:text-base text-espresso/75 leading-relaxed font-normal">
                   {t.contacts.subheadline}
                 </p>
               </div>
 
               {/* Contact Details List */}
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {/* Working Hours */}
-                <div className="flex items-start gap-4 p-5 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold flex-shrink-0 mt-0.5">
-                    <Clock className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold flex-shrink-0 mt-0.5">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <span className="text-xs uppercase tracking-wider font-semibold text-espresso/50 block mb-0.5">
+                    <span className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-espresso/50 block mb-0.5">
                       {t.contacts.hoursLabel}
                     </span>
-                    <p className="text-base font-bold text-espresso">
+                    <p className="text-sm sm:text-base font-bold text-espresso">
                       {t.contacts.hoursValue}
                     </p>
                     <span className="text-xs text-gold-dark font-medium">
@@ -72,18 +72,18 @@ export default function Contacts({ locale }: ContactsProps) {
                 </div>
 
                 {/* Phone & WhatsApp + Copy */}
-                <div className="flex items-start gap-4 p-5 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold flex-shrink-0 mt-0.5">
-                    <Phone className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold flex-shrink-0 mt-0.5">
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div className="flex-1">
-                    <span className="text-xs uppercase tracking-wider font-semibold text-espresso/50 block mb-0.5">
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-espresso/50 block mb-0.5">
                       {t.contacts.phoneLabel}
                     </span>
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                       <a
                         href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                        className="text-base font-bold tabular-nums text-espresso hover:text-gold transition-colors"
+                        className="text-sm sm:text-base font-bold tabular-nums text-espresso hover:text-gold transition-colors"
                       >
                         {siteConfig.phone}
                       </a>
@@ -102,15 +102,15 @@ export default function Contacts({ locale }: ContactsProps) {
                 </div>
 
                 {/* Instagram Links */}
-                <div className="flex items-start gap-4 p-5 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold flex-shrink-0 mt-0.5">
-                    <Instagram className="w-5 h-5" />
+                <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold flex-shrink-0 mt-0.5">
+                    <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <span className="text-xs uppercase tracking-wider font-semibold text-espresso/50 block mb-1">
+                    <span className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-espresso/50 block mb-1">
                       {t.contacts.instaLabel}
                     </span>
-                    <div className="flex flex-wrap gap-4 text-sm font-semibold">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] sm:text-sm font-semibold">
                       <a
                         href={siteConfig.instagram.coffee}
                         target="_blank"
@@ -134,13 +134,13 @@ export default function Contacts({ locale }: ContactsProps) {
                 </div>
               </div>
 
-              {/* Direct 2GIS Action */}
-              <div className="pt-2">
+              {/* Direct 2GIS Action (desktop; mobile has the card button + sticky bar) */}
+              <div className="hidden sm:block pt-1">
                 <a
                   href={siteConfig.twoGisUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
+                  className="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
                 >
                   <Compass className="w-4 h-4 text-gold group-hover:rotate-45 transition-transform duration-300" />
                   <span>{t.contacts.routeCta}</span>
@@ -151,9 +151,8 @@ export default function Contacts({ locale }: ContactsProps) {
 
             {/* Right Column: Visual Map Card with Atelier Entrance Photo */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden bg-espresso shadow-2xl border border-gold/30">
-                {/* Photo of Real Entrance */}
-                <div className="relative aspect-[4/3] sm:aspect-[16/10] bg-[#241E18]">
+              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-espresso shadow-xl sm:shadow-2xl border border-gold/30">
+                <div className="relative aspect-[16/10] bg-[#241E18]">
                   <Image
                     src="/images/gallery/08-entrance-neon.jpg"
                     alt="QAZBEK'S COFFEE"
@@ -164,20 +163,18 @@ export default function Contacts({ locale }: ContactsProps) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/35 to-transparent pointer-events-none" />
 
-                  {/* Top Badge */}
-                  <div className="absolute top-4 left-4 z-10">
-                    <span className="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-semibold tracking-wider uppercase text-white border border-white/20 flex items-center gap-2">
+                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10">
+                    <span className="px-3 py-1 rounded-full bg-black/65 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-white border border-white/20 flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-gold" />
                       <span>{t.contacts.mapBadge}</span>
                     </span>
                   </div>
                 </div>
 
-                {/* Map Information Panel */}
-                <div className="p-6 sm:p-8 text-white space-y-4">
+                <div className="p-5 sm:p-8 text-white space-y-3.5 sm:space-y-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
+                      <h3 className="text-lg sm:text-2xl font-extrabold uppercase tracking-tight">
                         QAZBEK’S COFFEE
                       </h3>
                       <p className="text-xs text-white/70 mt-1 font-medium">
@@ -185,8 +182,8 @@ export default function Contacts({ locale }: ContactsProps) {
                       </p>
                     </div>
 
-                    <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold flex-shrink-0">
-                      <Compass className="w-5 h-5" />
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold flex-shrink-0">
+                      <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   </div>
 
@@ -194,7 +191,7 @@ export default function Contacts({ locale }: ContactsProps) {
                     {t.contacts.mapNotice}
                   </p>
 
-                  <div className="pt-2">
+                  <div className="pt-1">
                     <a
                       href={siteConfig.twoGisUrl}
                       target="_blank"

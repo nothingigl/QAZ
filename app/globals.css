@@ -18,7 +18,16 @@ body {
 /* Defer off-screen rendering cost for below-the-fold sections */
 .cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 750px;
+  contain-intrinsic-size: 1px 600px;
+}
+
+/* Hide scrollbar on horizontal mobile filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Lightweight animations */

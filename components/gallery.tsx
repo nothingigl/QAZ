@@ -60,33 +60,33 @@ export default function Gallery({ locale }: GalleryProps) {
   return (
     <section
       id="gallery"
-      className="cv-auto py-20 md:py-32 bg-[#F5F0E7] border-t border-[#29241E]/10"
+      className="cv-auto py-12 sm:py-16 md:py-28 bg-[#F5F0E7] border-t border-[#29241E]/10"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-5 md:mb-6">
           <span className="tabular-nums text-xs font-bold text-gold tracking-widest">
             {t.gallery.sectionNum}
           </span>
           <span className="w-8 h-[1px] bg-gold/50" />
-          <span className="text-xs uppercase font-bold tracking-widest text-espresso/60">
+          <span className="text-[11px] sm:text-xs uppercase font-bold tracking-widest text-espresso/60">
             {t.gallery.sectionTag}
           </span>
         </div>
 
-        {/* Section Heading & Category Filters */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+        {/* Section Heading & Horizontal Scrollable Filters on Mobile */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8 mb-7 md:mb-12">
           <div>
-            <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
+            <h2 className="text-2xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
               {t.gallery.headline}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-espresso/75 max-w-xl font-normal">
+            <p className="mt-2 sm:mt-3 text-[14px] sm:text-base text-espresso/75 max-w-xl font-normal leading-relaxed">
               {t.gallery.subheadline}
             </p>
           </div>
 
-          {/* Interactive Filter Pills with Counts */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Single-row horizontal scroll on phone, wrap on desktop */}
+          <div className="flex md:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:pb-0">
             {categories.map((c) => {
               const isActive = activeCategory === c.key;
               const count = categoryCounts[c.key] ?? 0;
@@ -98,7 +98,7 @@ export default function Gallery({ locale }: GalleryProps) {
                     setActiveCategory(c.key);
                     if (c.key !== "all") setShowAll(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+                  className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
                     isActive
                       ? "bg-espresso text-[#FAF7F2] shadow-sm"
                       : "bg-[#FAF7F2] text-espresso/75 hover:text-espresso hover:bg-cream-200 border border-[#29241E]/10"
@@ -106,7 +106,7 @@ export default function Gallery({ locale }: GalleryProps) {
                 >
                   <span>{c.label}</span>
                   <span
-                    className={`tabular-nums text-[11px] font-medium ${
+                    className={`tabular-nums text-[10px] sm:text-[11px] font-medium ${
                       isActive ? "text-gold-light" : "text-espresso/40"
                     }`}
                   >
@@ -118,12 +118,12 @@ export default function Gallery({ locale }: GalleryProps) {
           </div>
         </div>
 
-        {/* Asymmetric Editorial Gallery Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 md:gap-6">
+        {/* Uniform 2-Column Grid on Phone, Asymmetric Editorial Grid on Desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-2.5 sm:gap-4 md:gap-6">
           {displayItems.map((item) => {
             const spanClass =
               !showAll && activeCategory === "all"
-                ? item.gridSpan || "col-span-2 md:col-span-4"
+                ? item.gridSpan || "col-span-1 md:col-span-4"
                 : "col-span-1 md:col-span-4";
 
             return (
@@ -131,31 +131,31 @@ export default function Gallery({ locale }: GalleryProps) {
                 key={item.id}
                 type="button"
                 onClick={() => openLightbox(item)}
-                className={`group relative text-left rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer bg-[#E5DDD0] shadow-editorial hover:shadow-editorial-hover transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${spanClass} aspect-[4/5] sm:aspect-auto sm:min-h-[280px] md:min-h-[340px]`}
+                className={`group relative text-left rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer bg-[#E5DDD0] shadow-editorial hover:shadow-editorial-hover transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${spanClass} aspect-[4/5] md:aspect-auto md:min-h-[320px]`}
               >
                 <Image
                   src={item.src}
                   alt={item.alt[locale] || item.alt.ru}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 420px"
+                  sizes="(max-width: 640px) 48vw, (max-width: 1024px) 33vw, 420px"
                   quality={75}
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                <div className="md:hidden absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
+                <div className="md:hidden absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
 
-                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+                <div className="hidden md:block absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
                   <div className="p-2 rounded-full bg-black/55 text-white border border-white/20">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5 text-white z-10 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-[opacity,transform] duration-300">
-                  <span className="text-[10px] font-semibold tracking-wider uppercase text-gold-light block mb-0.5">
+                <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-4 md:p-5 text-white z-10 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-[opacity,transform] duration-300">
+                  <span className="text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase text-gold-light block mb-0.5 truncate">
                     {categoryLabels[item.category] || item.category}
                   </span>
-                  <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-2">
+                  <p className="text-[11px] sm:text-xs md:text-sm font-semibold leading-tight sm:leading-snug line-clamp-2">
                     {item.caption[locale] || item.caption.ru}
                   </p>
                 </div>
@@ -166,11 +166,11 @@ export default function Gallery({ locale }: GalleryProps) {
 
         {/* Toggle Expand / Collapse 22 Photos */}
         {activeCategory === "all" && (
-          <div className="mt-12 text-center">
+          <div className="mt-8 sm:mt-10 md:mt-12 text-center">
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 hover:border-gold text-espresso hover:text-gold text-xs font-semibold uppercase tracking-wider transition-colors duration-200 shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 hover:border-gold text-espresso hover:text-gold text-xs font-semibold uppercase tracking-wider transition-colors duration-200 shadow-sm"
             >
               <Layers className="w-4 h-4 text-gold" />
               <span>

@@ -35,7 +35,7 @@ export default function Header({ locale }: HeaderProps) {
     const updateScroll = () => {
       rafId = 0;
       const y = window.scrollY;
-      const isScrolled = y > 40;
+      const isScrolled = y > 32;
       if (isScrolled !== scrolledRef.current) {
         scrolledRef.current = isScrolled;
         setScrolled(isScrolled);
@@ -96,18 +96,18 @@ export default function Header({ locale }: HeaderProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,padding,box-shadow,border-color] duration-300 ${
           scrolled
-            ? "bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#29241E]/10 py-3 shadow-sm"
-            : "bg-transparent py-5 md:py-6"
+            ? "bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#29241E]/10 py-2 md:py-3 shadow-sm"
+            : "bg-transparent py-2.5 md:py-5"
         }`}
       >
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12 flex items-center justify-between">
-          {/* Logo & Brand Wordmark */}
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between gap-2">
+          {/* Logo & Brand Wordmark (Compact on mobile, full on desktop) */}
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full"
+            className="flex items-center gap-2 md:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full min-w-0"
             aria-label="QAZBEK'S COFFEE"
           >
-            <div className="relative w-10 h-10 md:w-11 md:h-11 rounded-full overflow-hidden border border-gold/40 shadow-sm transition-transform duration-300 group-hover:scale-105 bg-cream-200">
+            <div className="relative w-8 h-8 md:w-11 md:h-11 rounded-full overflow-hidden border border-gold/40 shadow-sm transition-transform duration-300 group-hover:scale-105 bg-cream-200 flex-shrink-0">
               <Image
                 src="/images/logo.jpg"
                 alt="QAZBEK'S COFFEE Logo"
@@ -117,11 +117,11 @@ export default function Header({ locale }: HeaderProps) {
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-base md:text-lg tracking-wide text-espresso uppercase leading-tight group-hover:text-gold transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="font-extrabold text-[13px] sm:text-sm md:text-lg tracking-wide text-espresso uppercase leading-tight group-hover:text-gold transition-colors truncate">
                 QAZBEK’S COFFEE
               </span>
-              <span className="text-[10px] tracking-widest text-[#29241E]/60 uppercase font-medium">
+              <span className="text-[9px] md:text-[10px] tracking-widest text-[#29241E]/60 uppercase font-medium truncate">
                 {t.common.brandSubtitle}
               </span>
             </div>
@@ -149,8 +149,8 @@ export default function Header({ locale }: HeaderProps) {
             </Link>
           </nav>
 
-          {/* Right Actions: 2GIS Route Button, Language Switcher, Drawer Trigger */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5">
+          {/* Right Actions: 2GIS, Language Switcher, Drawer Trigger */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3.5 flex-shrink-0">
             <a
               href={siteConfig.twoGisUrl}
               target="_blank"
@@ -161,19 +161,19 @@ export default function Header({ locale }: HeaderProps) {
               <span>2GIS</span>
             </a>
 
-            {/* Language Selector Dropdown */}
+            {/* Compact Language Selector */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-200/70 hover:bg-cream-200 text-espresso text-xs font-semibold tracking-wider transition-colors border border-[#29241E]/10"
+                className="flex items-center gap-1 md:gap-1.5 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full bg-cream-200/75 hover:bg-cream-200 text-espresso text-[11px] md:text-xs font-semibold tracking-wider transition-colors border border-[#29241E]/10"
                 aria-expanded={langMenuOpen}
                 aria-label="Select Language"
               >
-                <Globe className="w-3.5 h-3.5 text-espresso/70" />
+                <Globe className="w-3 h-3 md:w-3.5 md:h-3.5 text-espresso/70" />
                 <span className="uppercase">{locale}</span>
                 <ChevronDown
-                  className={`w-3 h-3 text-espresso/50 transition-transform duration-200 ${
+                  className={`w-2.5 h-2.5 md:w-3 md:h-3 text-espresso/50 transition-transform duration-200 ${
                     langMenuOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -208,14 +208,14 @@ export default function Header({ locale }: HeaderProps) {
               )}
             </div>
 
-            {/* Mobile / Universal Menu Drawer Button */}
+            {/* Menu Drawer Trigger */}
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="p-2 rounded-full hover:bg-cream-200/70 text-espresso transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="p-1.5 md:p-2 rounded-full hover:bg-cream-200/70 text-espresso transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               aria-label="Open Navigation Drawer"
             >
-              <Menu className="w-6 h-6 text-espresso" />
+              <Menu className="w-5 h-5 md:w-6 md:h-6 text-espresso" />
             </button>
           </div>
         </div>

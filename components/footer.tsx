@@ -20,14 +20,14 @@ export default function Footer({ locale }: FooterProps) {
   };
 
   return (
-    <footer className="cv-auto relative bg-[#120F0C] text-[#FAF7F2] pt-20 md:pt-28 pb-28 md:pb-16 border-t border-[#FAF7F2]/10 overflow-hidden">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
-        {/* Top Tier: Logo, Navigation, Contacts & Back to Top */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#FAF7F2]/10">
+    <footer className="cv-auto relative bg-[#120F0C] text-[#FAF7F2] pt-12 pb-24 sm:pt-16 md:pt-24 md:pb-14 border-t border-[#FAF7F2]/10 overflow-hidden">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12">
+        {/* Top Tier: Compact 2-col Nav/Connect on phone, 12-col on desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-12 pb-10 md:pb-14 border-b border-[#FAF7F2]/10">
           {/* Brand Presentation */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="col-span-2 md:col-span-5 space-y-3 sm:space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-gold/40 bg-[#241E18]">
+              <div className="relative w-9 h-9 md:w-10 md:h-10 rounded-full overflow-hidden border border-gold/40 bg-[#241E18]">
                 <Image
                   src="/images/logo.jpg"
                   alt="QAZBEK'S COFFEE"
@@ -37,7 +37,7 @@ export default function Footer({ locale }: FooterProps) {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-base tracking-wide uppercase">
+                <span className="font-extrabold text-sm md:text-base tracking-wide uppercase">
                   QAZBEK’S COFFEE
                 </span>
                 <span className="text-[10px] text-gold font-semibold tracking-widest uppercase">
@@ -46,7 +46,7 @@ export default function Footer({ locale }: FooterProps) {
               </div>
             </div>
 
-            <p className="text-xl sm:text-2xl font-bold text-gold-light">
+            <p className="text-lg sm:text-2xl font-bold text-gold-light">
               {t.footer.quote}
             </p>
 
@@ -56,11 +56,11 @@ export default function Footer({ locale }: FooterProps) {
           </div>
 
           {/* Quick Nav Links */}
-          <div className="md:col-span-3 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-gold block">
+          <div className="col-span-1 md:col-span-3 space-y-2.5">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold block">
               {t.footer.navTitle}
             </span>
-            <ul className="space-y-2.5 text-xs font-medium text-[#FAF7F2]/80 uppercase tracking-wider">
+            <ul className="space-y-2 text-xs font-medium text-[#FAF7F2]/80 uppercase tracking-wider">
               <li>
                 <Link
                   href={`/${locale}`}
@@ -105,20 +105,20 @@ export default function Footer({ locale }: FooterProps) {
           </div>
 
           {/* Socials & Location */}
-          <div className="md:col-span-4 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-gold block">
+          <div className="col-span-1 md:col-span-4 space-y-2.5">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold block">
               {t.footer.connectTitle}
             </span>
 
-            <div className="space-y-2.5 text-xs text-[#FAF7F2]/80 font-normal">
+            <div className="space-y-2 text-xs text-[#FAF7F2]/80 font-normal">
               <a
                 href={siteConfig.instagram.coffee}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-gold transition-colors"
               >
-                <Instagram className="w-4 h-4 text-gold" />
-                <span>@qazbeks_coffee</span>
+                <Instagram className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="truncate">@qazbeks_coffee</span>
               </a>
 
               <a
@@ -127,10 +127,8 @@ export default function Footer({ locale }: FooterProps) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-gold transition-colors"
               >
-                <Instagram className="w-4 h-4 text-gold" />
-                <span>
-                  @barista_kazybek ({t.footer.personalBlog})
-                </span>
+                <Instagram className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="truncate">@barista_kazybek</span>
               </a>
 
               <a
@@ -139,17 +137,16 @@ export default function Footer({ locale }: FooterProps) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-gold transition-colors"
               >
-                <Compass className="w-4 h-4 text-gold" />
-                <span>2GIS: {siteConfig.address[locale]}</span>
+                <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="truncate">2GIS</span>
               </a>
             </div>
 
-            {/* Back to top button */}
-            <div className="pt-4">
+            <div className="pt-3">
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold hover:text-white transition-colors"
               >
                 <ArrowUp className="w-3.5 h-3.5" />
                 <span>{t.footer.backToTop}</span>
@@ -158,19 +155,19 @@ export default function Footer({ locale }: FooterProps) {
           </div>
         </div>
 
-        {/* Oversized Brand Statement for Signature Recall */}
-        <div className="py-12 md:py-16 text-center select-none overflow-hidden">
-          <span className="font-extrabold tracking-tight text-[#FAF7F2]/10 uppercase text-[11vw] md:text-[9.5vw] lg:text-[8.5rem] leading-none block whitespace-nowrap">
+        {/* Oversized Brand Statement (compact on mobile) */}
+        <div className="py-6 sm:py-10 md:py-14 text-center select-none overflow-hidden">
+          <span className="font-extrabold tracking-tight text-[#FAF7F2]/10 uppercase text-[10.5vw] md:text-[9.5vw] lg:text-[8.5rem] leading-none block whitespace-nowrap">
             QAZBEK’S COFFEE
           </span>
         </div>
 
         {/* Bottom Legal & Privacy Note */}
-        <div className="pt-6 border-t border-[#FAF7F2]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/50">
+        <div className="pt-5 border-t border-[#FAF7F2]/10 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs text-[#FAF7F2]/50 text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} QAZBEK’S COFFEE. {t.footer.rights}
           </p>
-          <p className="text-center sm:text-right">{t.footer.privacyNotice}</p>
+          <p>{t.footer.privacyNotice}</p>
         </div>
       </div>
     </footer>

@@ -135,11 +135,11 @@ export default function ReviewForm({ locale }: ReviewFormProps) {
 
   if (status === "success") {
     return (
-      <div className="bg-[#F5F0E7] p-7 sm:p-8 rounded-3xl border border-gold/30 shadow-sm text-center space-y-4">
+      <div className="bg-[#F5F0E7] p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-sm text-center space-y-4">
         <div className="w-12 h-12 rounded-2xl bg-emerald-900/10 text-emerald-800 flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h3 className="text-xl font-bold text-espresso">{c.successTitle}</h3>
+        <h3 className="text-lg sm:text-xl font-bold text-espresso">{c.successTitle}</h3>
         <p className="text-sm text-espresso/75 leading-relaxed max-w-md mx-auto">
           {c.successText}
         </p>
@@ -161,34 +161,34 @@ export default function ReviewForm({ locale }: ReviewFormProps) {
       action={FORMSPREE_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
-      className="bg-[#F5F0E7] p-6 sm:p-8 rounded-3xl border border-gold/30 shadow-sm space-y-5"
+      className="bg-[#F5F0E7] p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-sm space-y-4 sm:space-y-5"
     >
       <div>
-        <h3 className="text-xl font-extrabold text-espresso uppercase tracking-tight">
+        <h3 className="text-lg sm:text-xl font-extrabold text-espresso uppercase tracking-tight">
           {c.title}
         </h3>
-        <p className="text-xs sm:text-sm text-espresso/70 mt-1">
+        <p className="text-[13px] sm:text-sm text-espresso/70 mt-1">
           {c.subtitle}
         </p>
       </div>
 
-      {/* Star Rating */}
+      {/* Comfortable Star Rating Touch Targets */}
       <div>
-        <span className="block text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-2">
+        <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-1.5">
           {c.ratingLabel}
         </span>
         <input type="hidden" name="rating" value={`${rating}/5`} />
-        <div className="inline-flex items-center gap-1.5">
+        <div className="inline-flex items-center gap-1">
           {[1, 2, 3, 4, 5].map((star) => (
             <button
               key={star}
               type="button"
               onClick={() => setRating(star)}
               aria-label={`${star} / 5`}
-              className="p-1 rounded-lg transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="p-1.5 sm:p-1 rounded-lg transition-transform active:scale-95 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Star
-                className={`w-5 h-5 transition-colors ${
+                className={`w-6 h-6 sm:w-5 sm:h-5 transition-colors ${
                   star <= rating
                     ? "fill-gold text-gold"
                     : "text-espresso/25 hover:text-gold/70"
@@ -199,45 +199,48 @@ export default function ReviewForm({ locale }: ReviewFormProps) {
         </div>
       </div>
 
-      {/* Name & Email Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {/* Name & Email (16px text-base on mobile prevents iOS Safari auto-zoom!) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
         <label className="block">
-          <span className="block text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-1.5">
+          <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-1.5">
             {c.nameLabel}
           </span>
           <input
             type="text"
             name="name"
+            autoComplete="name"
             placeholder={c.namePlaceholder}
-            className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#29241E]/15 text-sm text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors"
+            className="w-full px-3.5 py-3 rounded-xl bg-[#FAF7F2] border border-[#29241E]/15 text-base sm:text-sm text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors"
           />
         </label>
 
         <label className="block">
-          <span className="block text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-1.5">
+          <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-1.5">
             {c.emailLabel} *
           </span>
           <input
             type="email"
             name="email"
+            inputMode="email"
+            autoComplete="email"
             required
             placeholder={c.emailPlaceholder}
-            className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#29241E]/15 text-sm text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors"
+            className="w-full px-3.5 py-3 rounded-xl bg-[#FAF7F2] border border-[#29241E]/15 text-base sm:text-sm text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors"
           />
         </label>
       </div>
 
       {/* Review Message */}
       <label className="block">
-        <span className="block text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-1.5">
+        <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-espresso/65 mb-1.5">
           {c.messageLabel} *
         </span>
         <textarea
           name="message"
-          rows={4}
+          rows={3}
           required
           placeholder={c.messagePlaceholder}
-          className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#29241E]/15 text-sm text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors resize-none"
+          className="w-full px-3.5 py-3 rounded-xl bg-[#FAF7F2] border border-[#29241E]/15 text-base sm:text-sm text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors resize-none"
         />
       </label>
 
