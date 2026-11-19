@@ -24,35 +24,35 @@ export default function Contacts({ locale }: ContactsProps) {
   return (
     <section
       id="contacts"
-      className="cv-auto py-12 sm:py-16 md:py-28 bg-[#F5F0E7] border-t border-[#29241E]/10"
+      className="cv-auto py-12 sm:py-16 md:py-24 bg-[#F5F0E7] border-t border-[#29241E]/10"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12">
-        {/* Section Header */}
-        <div className="flex items-center gap-3 mb-5 md:mb-6">
-          <span className="tabular-nums text-xs font-bold text-gold tracking-widest">
-            {t.contacts.sectionNum}
-          </span>
-          <span className="w-8 h-[1px] bg-gold/50" />
-          <span className="text-[11px] sm:text-xs uppercase font-bold tracking-widest text-espresso/60">
-            {t.contacts.sectionTag}
-          </span>
-        </div>
-
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
+          {/* Equal-height symmetrical 2-column layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 lg:items-stretch">
             {/* Left Column: Contacts Information */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
+            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <span className="tabular-nums text-xs font-bold text-gold tracking-widest">
+                    {t.contacts.sectionNum}
+                  </span>
+                  <span className="w-8 h-[1px] bg-gold/50" />
+                  <span className="text-[11px] sm:text-xs uppercase font-bold tracking-widest text-espresso/60">
+                    {t.contacts.sectionTag}
+                  </span>
+                </div>
+
+                <h2 className="text-2xl sm:text-4xl md:text-[2.65rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
                   {t.contacts.headline}
                 </h2>
-                <p className="mt-2 sm:mt-3 text-[14px] sm:text-base text-espresso/75 leading-relaxed font-normal">
+                <p className="text-[14px] sm:text-base text-espresso/75 leading-relaxed font-normal">
                   {t.contacts.subheadline}
                 </p>
               </div>
 
               {/* Contact Details List */}
-              <div className="space-y-3 sm:space-y-4">
+              <div className="space-y-3 sm:space-y-3.5">
                 {/* Working Hours */}
                 <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold flex-shrink-0 mt-0.5">
@@ -133,26 +133,12 @@ export default function Contacts({ locale }: ContactsProps) {
                   </div>
                 </div>
               </div>
-
-              {/* Direct 2GIS Action (desktop; mobile has the card button + sticky bar) */}
-              <div className="hidden sm:block pt-1">
-                <a
-                  href={siteConfig.twoGisUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
-                >
-                  <Compass className="w-4 h-4 text-gold group-hover:rotate-45 transition-transform duration-300" />
-                  <span>{t.contacts.routeCta}</span>
-                  <ArrowUpRight className="w-4 h-4 text-gold" />
-                </a>
-              </div>
             </div>
 
-            {/* Right Column: Visual Map Card with Atelier Entrance Photo */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-espresso shadow-xl sm:shadow-2xl border border-gold/30">
-                <div className="relative aspect-[16/10] bg-[#241E18]">
+            {/* Right Column: Visual Map Card stretches flush with left column */}
+            <div className="lg:col-span-6 flex">
+              <div className="relative w-full flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden bg-espresso shadow-xl sm:shadow-2xl border border-gold/30">
+                <div className="relative flex-1 min-h-[220px] sm:min-h-[280px] bg-[#241E18]">
                   <Image
                     src="/images/gallery/08-entrance-neon.jpg"
                     alt="QAZBEK'S COFFEE"
@@ -171,7 +157,7 @@ export default function Contacts({ locale }: ContactsProps) {
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-8 text-white space-y-3.5 sm:space-y-4">
+                <div className="p-5 sm:p-7 text-white space-y-3.5 sm:space-y-4 flex-shrink-0">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <h3 className="text-lg sm:text-2xl font-extrabold uppercase tracking-tight">

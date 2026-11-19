@@ -135,7 +135,7 @@ export default function ReviewForm({ locale }: ReviewFormProps) {
 
   if (status === "success") {
     return (
-      <div className="bg-[#F5F0E7] p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-sm text-center space-y-4">
+      <div className="h-full flex flex-col items-center justify-center bg-[#F5F0E7] p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-sm text-center space-y-4">
         <div className="w-12 h-12 rounded-2xl bg-emerald-900/10 text-emerald-800 flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-6 h-6" />
         </div>
@@ -161,7 +161,7 @@ export default function ReviewForm({ locale }: ReviewFormProps) {
       action={FORMSPREE_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
-      className="bg-[#F5F0E7] p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-sm space-y-4 sm:space-y-5"
+      className="h-full flex flex-col justify-between bg-[#F5F0E7] p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gold/30 shadow-sm space-y-4 sm:space-y-5"
     >
       <div>
         <h3 className="text-lg sm:text-xl font-extrabold text-espresso uppercase tracking-tight">

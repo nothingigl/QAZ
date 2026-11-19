@@ -17,31 +17,21 @@ export default function Founder({ locale }: FounderProps) {
   return (
     <section
       id="founder"
-      className="cv-auto relative py-12 sm:py-16 md:py-28 bg-[#FAF7F2] border-t border-[#29241E]/10 overflow-hidden"
+      className="cv-auto relative py-12 sm:py-16 md:py-24 bg-[#FAF7F2] border-t border-[#29241E]/10 overflow-hidden"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12">
-        {/* Section Header Tag */}
-        <div className="flex items-center gap-3 mb-6 md:mb-12">
-          <span className="tabular-nums text-xs font-bold text-gold tracking-widest">
-            {t.founderTeaser.sectionNum}
-          </span>
-          <span className="w-8 h-[1px] bg-gold/50" />
-          <span className="text-[11px] sm:text-xs uppercase font-bold tracking-widest text-espresso/60">
-            {t.founderTeaser.sectionTag}
-          </span>
-        </div>
-
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
-            {/* Left Column: Clean Unobstructed Portrait */}
-            <div className="lg:col-span-5 max-w-[340px] sm:max-w-md lg:max-w-none mx-auto w-full">
-              <div className="group relative aspect-square sm:aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-[#E5DDD0] border border-[#29241E]/10">
+          {/* Equal-height symmetrical 2-column layout on desktop */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 lg:items-stretch">
+            {/* Left Column: Portrait stretches to match right column height flush top-to-bottom */}
+            <div className="lg:col-span-5 max-w-[360px] sm:max-w-md lg:max-w-none mx-auto w-full flex">
+              <div className="group relative w-full aspect-square sm:aspect-[4/5] lg:aspect-auto lg:min-h-[480px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-[#E5DDD0] border border-[#29241E]/10">
                 <Image
                   src="/images/founder/kazybek-barista.jpg"
                   alt={`${siteConfig.founder} — ${t.common.founderRole}`}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 340px, (max-width: 1024px) 448px, 480px"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 360px, (max-width: 1024px) 448px, 480px"
                   quality={82}
                 />
 
@@ -70,45 +60,59 @@ export default function Founder({ locale }: FounderProps) {
               </div>
             </div>
 
-            {/* Right Column: Warm Authentic Narrative */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <h2 className="text-2xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
-                {t.founderTeaser.headline}
-              </h2>
+            {/* Right Column: Aligned top-to-top and bottom-to-bottom with portrait */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-5 sm:gap-6">
+              <div className="space-y-4">
+                {/* Section Header Tag */}
+                <div className="flex items-center gap-3">
+                  <span className="tabular-nums text-xs font-bold text-gold tracking-widest">
+                    {t.founderTeaser.sectionNum}
+                  </span>
+                  <span className="w-8 h-[1px] bg-gold/50" />
+                  <span className="text-[11px] sm:text-xs uppercase font-bold tracking-widest text-espresso/60">
+                    {t.founderTeaser.sectionTag}
+                  </span>
+                </div>
 
-              <p className="text-[15px] sm:text-lg text-gold-dark font-semibold leading-snug">
-                {t.founderTeaser.subheadline}
-              </p>
+                <h2 className="text-2xl sm:text-4xl md:text-[2.65rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
+                  {t.founderTeaser.headline}
+                </h2>
 
-              <div className="space-y-3 text-espresso/80 leading-relaxed text-[14px] sm:text-base font-normal">
-                <p>{t.founderTeaser.p1}</p>
-                <p>{t.founderTeaser.p2}</p>
+                <p className="text-[15px] sm:text-lg text-gold-dark font-semibold leading-snug">
+                  {t.founderTeaser.subheadline}
+                </p>
+
+                <div className="space-y-3 text-espresso/80 leading-relaxed text-[14px] sm:text-base font-normal">
+                  <p>{t.founderTeaser.p1}</p>
+                  <p>{t.founderTeaser.p2}</p>
+                </div>
               </div>
 
-              {/* Core Values List */}
-              <div className="pt-1 space-y-2.5">
-                {t.founderTeaser.values.map((val, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-3 p-3 sm:p-3.5 rounded-xl bg-[#F5F0E7]/85 border border-[#29241E]/8"
+              {/* Bottom group: Values + CTA anchored flush to bottom */}
+              <div className="space-y-5">
+                <div className="space-y-2.5">
+                  {t.founderTeaser.values.map((val, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 p-3 sm:p-3.5 rounded-xl bg-[#F5F0E7]/85 border border-[#29241E]/8"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-gold flex-shrink-0" />
+                      <span className="text-[13px] sm:text-sm font-semibold text-espresso leading-snug">
+                        {val}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <Link
+                    href={`/${locale}/story`}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-gold flex-shrink-0" />
-                    <span className="text-[13px] sm:text-sm font-semibold text-espresso leading-snug">
-                      {val}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Call to Action Button */}
-              <div className="pt-2 sm:pt-4">
-                <Link
-                  href={`/${locale}/story`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
-                >
-                  <span>{t.founderTeaser.cta}</span>
-                  <ArrowRight className="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform" />
-                </Link>
+                    <span>{t.founderTeaser.cta}</span>
+                    <ArrowRight className="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
