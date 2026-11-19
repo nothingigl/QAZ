@@ -37,7 +37,7 @@ export const galleryItems: GalleryItem[] = [
     },
     category: "drinks",
     featured: true,
-    gridSpan: "col-span-12 md:col-span-7 row-span-2",
+    gridSpan: "col-span-2 md:col-span-7 md:row-span-2",
     aspect: "portrait",
   },
   {
@@ -57,7 +57,7 @@ export const galleryItems: GalleryItem[] = [
     },
     category: "founder",
     featured: true,
-    gridSpan: "col-span-12 md:col-span-5 row-span-1",
+    gridSpan: "col-span-1 md:col-span-5 md:row-span-1",
     aspect: "landscape",
   },
   {
@@ -77,7 +77,7 @@ export const galleryItems: GalleryItem[] = [
     },
     category: "culture",
     featured: true,
-    gridSpan: "col-span-12 md:col-span-5 row-span-1",
+    gridSpan: "col-span-1 md:col-span-5 md:row-span-1",
     aspect: "portrait",
   },
   {
@@ -97,7 +97,7 @@ export const galleryItems: GalleryItem[] = [
     },
     category: "craft",
     featured: true,
-    gridSpan: "col-span-12 md:col-span-4 row-span-1",
+    gridSpan: "col-span-1 md:col-span-4 md:row-span-1",
     aspect: "portrait",
   },
   {
@@ -117,7 +117,7 @@ export const galleryItems: GalleryItem[] = [
     },
     category: "drinks",
     featured: true,
-    gridSpan: "col-span-12 md:col-span-4 row-span-1",
+    gridSpan: "col-span-1 md:col-span-4 md:row-span-1",
     aspect: "portrait",
   },
   {
@@ -137,7 +137,7 @@ export const galleryItems: GalleryItem[] = [
     },
     category: "culture",
     featured: true,
-    gridSpan: "col-span-12 md:col-span-4 row-span-1",
+    gridSpan: "col-span-2 md:col-span-4 md:row-span-1",
     aspect: "portrait",
   },
   // Additional atelier photographs for full collection

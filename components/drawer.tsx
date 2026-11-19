@@ -18,21 +18,17 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
   const drawerRef = useRef<HTMLDivElement>(null);
   const t = translations[locale];
 
-  // Lock background scroll and handle Escape key
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") onClose();
-      };
-      window.addEventListener("keydown", handleKeyDown);
-      return () => {
-        document.body.style.overflow = "";
-        window.removeEventListener("keydown", handleKeyDown);
-      };
-    } else {
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
       document.body.style.overflow = "";
-    }
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -46,7 +42,7 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#1B1713]/60 backdrop-blur-sm transition-opacity duration-300"
+        className="fixed inset-0 bg-[#1B1713]/65 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -54,18 +50,19 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
       {/* Drawer Panel */}
       <div
         ref={drawerRef}
-        className="relative z-10 w-full max-w-md bg-[#FAF7F2] h-full shadow-2xl flex flex-col justify-between p-6 sm:p-8 overflow-y-auto animate-in slide-in-from-right duration-300 border-l border-[#29241E]/10"
+        className="relative z-10 w-full max-w-md bg-[#FAF7F2] h-full shadow-2xl flex flex-col justify-between p-6 sm:p-8 overflow-y-auto animate-slide-in-right border-l border-[#29241E]/10"
       >
         {/* Top Header */}
         <div>
           <div className="flex items-center justify-between pb-6 border-b border-[#29241E]/10">
             <div className="flex items-center gap-3">
-              <div className="relative w-9 h-9 rounded-full overflow-hidden border border-gold/40">
+              <div className="relative w-9 h-9 rounded-full overflow-hidden border border-gold/40 bg-cream-200">
                 <Image
                   src="/images/logo.jpg"
                   alt="QAZBEK'S COFFEE"
                   fill
                   className="object-cover"
+                  sizes="36px"
                 />
               </div>
               <div className="flex flex-col">
@@ -79,6 +76,7 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
             </div>
 
             <button
+              type="button"
               onClick={onClose}
               className="p-2 rounded-full hover:bg-cream-200 text-espresso transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               aria-label={t.common.close}
@@ -89,59 +87,26 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
 
           {/* Navigation Links */}
           <nav className="py-8 flex flex-col gap-5">
-            <Link
-              href={`/${locale}`}
-              onClick={onClose}
-              className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
-            >
-              <span>{t.nav.home}</span>
-              <span className="text-xs font-mono text-espresso/30 group-hover:text-gold">01</span>
-            </Link>
-
-            <Link
-              href={`/${locale}/story`}
-              onClick={onClose}
-              className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
-            >
-              <span>{t.nav.story}</span>
-              <span className="text-xs font-mono text-espresso/30 group-hover:text-gold">02</span>
-            </Link>
-
-            <Link
-              href={`/${locale}#culture`}
-              onClick={onClose}
-              className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
-            >
-              <span>{t.nav.culture}</span>
-              <span className="text-xs font-mono text-espresso/30 group-hover:text-gold">03</span>
-            </Link>
-
-            <Link
-              href={`/${locale}#gallery`}
-              onClick={onClose}
-              className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
-            >
-              <span>{t.nav.gallery}</span>
-              <span className="text-xs font-mono text-espresso/30 group-hover:text-gold">04</span>
-            </Link>
-
-            <Link
-              href={`/${locale}/training`}
-              onClick={onClose}
-              className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
-            >
-              <span>{t.nav.training}</span>
-              <span className="text-xs font-mono text-espresso/30 group-hover:text-gold">05</span>
-            </Link>
-
-            <Link
-              href={`/${locale}#contacts`}
-              onClick={onClose}
-              className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
-            >
-              <span>{t.nav.contacts}</span>
-              <span className="text-xs font-mono text-espresso/30 group-hover:text-gold">06</span>
-            </Link>
+            {[
+              { href: `/${locale}`, label: t.nav.home, num: "01" },
+              { href: `/${locale}/story`, label: t.nav.story, num: "02" },
+              { href: `/${locale}#culture`, label: t.nav.culture, num: "03" },
+              { href: `/${locale}#gallery`, label: t.nav.gallery, num: "04" },
+              { href: `/${locale}/training`, label: t.nav.training, num: "05" },
+              { href: `/${locale}#contacts`, label: t.nav.contacts, num: "06" },
+            ].map((item) => (
+              <Link
+                key={item.num}
+                href={item.href}
+                onClick={onClose}
+                className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
+              >
+                <span>{item.label}</span>
+                <span className="text-xs font-mono text-espresso/30 group-hover:text-gold transition-colors">
+                  {item.num}
+                </span>
+              </Link>
+            ))}
           </nav>
         </div>
 
@@ -173,7 +138,7 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
               href={getWhatsAppLink(locale)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] text-white text-xs font-semibold tracking-wider uppercase hover:brightness-105 transition-all shadow-sm"
+              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] text-white text-xs font-semibold tracking-wider uppercase hover:brightness-105 transition-colors shadow-sm"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp</span>

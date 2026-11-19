@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useCallback } from "react";
+import React, { useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { GalleryItem } from "@/content/gallery";
 import { Locale, translations } from "@/content/translations";
@@ -25,6 +25,7 @@ export default function Lightbox({
 }: LightboxProps) {
   const t = translations[locale];
   const currentItem = items[currentIndex];
+  const touchStartX = useRef(0);
 
   const handlePrev = useCallback(() => {
     onNavigate((currentIndex - 1 + items.length) % items.length);
@@ -34,7 +35,6 @@ export default function Lightbox({
     onNavigate((currentIndex + 1) % items.length);
   }, [currentIndex, items.length, onNavigate]);
 
-  // Keyboard navigation & lock scroll
   useEffect(() => {
     if (!isOpen) return;
 
@@ -53,8 +53,6 @@ export default function Lightbox({
     };
   }, [isOpen, onClose, handlePrev, handleNext]);
 
-  // Touch swipe support
-  const touchStartX = React.useRef(0);
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -70,15 +68,19 @@ export default function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md transition-opacity duration-300 animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label="Photo Lightbox"
+      onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       {/* Top Bar: Counter & Close button */}
-      <div className="absolute top-0 left-0 right-0 z-50 p-4 sm:p-6 flex items-center justify-between text-white/80">
+      <div
+        className="absolute top-0 left-0 right-0 z-50 p-4 sm:p-6 flex items-center justify-between text-white/80"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs sm:text-sm tracking-widest text-gold-light">
             [ {String(currentIndex + 1).padStart(2, "0")} /{" "}
@@ -90,6 +92,7 @@ export default function Lightbox({
         </div>
 
         <button
+          type="button"
           onClick={onClose}
           className="p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           aria-label={t.common.close}
@@ -99,20 +102,29 @@ export default function Lightbox({
       </div>
 
       {/* Main Image Stage */}
-      <div className="relative w-full h-[70vh] sm:h-[80vh] max-w-5xl mx-4 sm:mx-12 flex items-center justify-center">
+      <div
+        className="relative w-full h-[70vh] sm:h-[80vh] max-w-5xl mx-4 sm:mx-16 flex items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
         <Image
+          key={currentItem.id}
           src={currentItem.src}
           alt={currentItem.alt[locale] || currentItem.alt.ru}
           fill
           className="object-contain select-none"
-          sizes="(max-width: 1024px) 100vw, 1200px"
+          sizes="(max-width: 1024px) 100vw, 1100px"
+          quality={85}
           priority
         />
       </div>
 
       {/* Previous Button */}
       <button
-        onClick={handlePrev}
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          handlePrev();
+        }}
         className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 sm:p-4 rounded-full bg-white/10 hover:bg-gold/80 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold z-50"
         aria-label={t.common.prev}
       >
@@ -121,7 +133,11 @@ export default function Lightbox({
 
       {/* Next Button */}
       <button
-        onClick={handleNext}
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          handleNext();
+        }}
         className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 sm:p-4 rounded-full bg-white/10 hover:bg-gold/80 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold z-50"
         aria-label={t.common.next}
       >
@@ -129,7 +145,10 @@ export default function Lightbox({
       </button>
 
       {/* Bottom Localized Caption */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-gradient-to-t from-black via-black/80 to-transparent text-center z-40">
+      <div
+        className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-gradient-to-t from-black via-black/80 to-transparent text-center z-40"
+        onClick={(e) => e.stopPropagation()}
+      >
         <p className="max-w-2xl mx-auto text-xs sm:text-sm text-white/90 font-medium leading-relaxed">
           {currentItem.caption[locale] || currentItem.caption.ru}
         </p>

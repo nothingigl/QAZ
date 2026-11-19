@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { galleryItems, GalleryItem } from "@/content/gallery";
 import { Locale, translations } from "@/content/translations";
-import { Sparkles, Maximize2, Layers } from "lucide-react";
+import { Maximize2, Layers } from "lucide-react";
 import Lightbox from "./lightbox";
 
 interface GalleryProps {
@@ -19,16 +19,21 @@ export default function Gallery({ locale }: GalleryProps) {
 
   const t = translations[locale];
 
-  // Filter items
-  const filtered = galleryItems.filter((item) => {
-    if (activeCategory === "all") return true;
-    return item.category === activeCategory;
-  });
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: galleryItems.length };
+    for (const item of galleryItems) {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    }
+    return counts;
+  }, []);
 
-  // Display subset: either first 6 featured (if !showAll and category === all) or filtered
-  const displayItems = showAll || activeCategory !== "all"
-    ? filtered
-    : galleryItems.filter((i) => i.featured);
+  const displayItems = useMemo(() => {
+    if (activeCategory === "all" && !showAll) {
+      return galleryItems.filter((i) => i.featured);
+    }
+    if (activeCategory === "all") return galleryItems;
+    return galleryItems.filter((item) => item.category === activeCategory);
+  }, [activeCategory, showAll]);
 
   const openLightbox = (item: GalleryItem) => {
     const idx = displayItems.findIndex((i) => i.id === item.id);
@@ -45,7 +50,10 @@ export default function Gallery({ locale }: GalleryProps) {
   ];
 
   return (
-    <section id="gallery" className="py-24 md:py-36 bg-[#F5F0E7] border-t border-[#29241E]/10">
+    <section
+      id="gallery"
+      className="cv-auto py-24 md:py-36 bg-[#F5F0E7] border-t border-[#29241E]/10"
+    >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-6">
@@ -61,7 +69,7 @@ export default function Gallery({ locale }: GalleryProps) {
         {/* Section Heading & Category Filters */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
           <div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-espresso uppercase leading-[1.05]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-espresso uppercase leading-[1.05]">
               {t.gallery.headline}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-espresso/70 max-w-xl">
@@ -69,65 +77,79 @@ export default function Gallery({ locale }: GalleryProps) {
             </p>
           </div>
 
-          {/* Interactive Filter Pills */}
+          {/* Interactive Filter Pills with Counts */}
           <div className="flex flex-wrap items-center gap-2">
-            {categories.map((c) => (
-              <button
-                key={c.key}
-                onClick={() => {
-                  setActiveCategory(c.key);
-                  if (c.key !== "all") setShowAll(true);
-                }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
-                  activeCategory === c.key
-                    ? "bg-espresso text-[#FAF7F2] shadow-sm"
-                    : "bg-[#FAF7F2] text-espresso/70 hover:text-espresso hover:bg-cream-200 border border-[#29241E]/10"
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
+            {categories.map((c) => {
+              const isActive = activeCategory === c.key;
+              const count = categoryCounts[c.key] ?? 0;
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(c.key);
+                    if (c.key !== "all") setShowAll(true);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+                    isActive
+                      ? "bg-espresso text-[#FAF7F2] shadow-sm"
+                      : "bg-[#FAF7F2] text-espresso/75 hover:text-espresso hover:bg-cream-200 border border-[#29241E]/10"
+                  }`}
+                >
+                  <span>{c.label}</span>
+                  <span
+                    className={`font-mono text-[10px] ${
+                      isActive ? "text-gold-light" : "text-espresso/40"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Asymmetric Editorial Gallery Grid */}
         <div className="grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 md:gap-6">
-          {displayItems.map((item, index) => {
-            // Apply asymmetric spans for initial 6 featured items on desktop
-            const spanClass = (!showAll && activeCategory === "all")
-              ? item.gridSpan || "col-span-2 md:col-span-4"
-              : "col-span-1 md:col-span-4";
+          {displayItems.map((item) => {
+            const spanClass =
+              !showAll && activeCategory === "all"
+                ? item.gridSpan || "col-span-2 md:col-span-4"
+                : "col-span-1 md:col-span-4";
 
             return (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 onClick={() => openLightbox(item)}
-                className={`group relative rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer bg-espresso-black shadow-editorial hover:shadow-editorial-hover transition-all duration-500 ${spanClass} aspect-[4/5] sm:aspect-auto sm:min-h-[280px] md:min-h-[340px]`}
+                className={`group relative text-left rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer bg-[#E5DDD0] shadow-editorial hover:shadow-editorial-hover transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${spanClass} aspect-[4/5] sm:aspect-auto sm:min-h-[280px] md:min-h-[340px]`}
               >
-                {/* Photo with subtle desktop desaturation resting state */}
+                {/* Clean GPU-friendly Image (no CSS saturate filter!) */}
                 <Image
                   src={item.src}
                   alt={item.alt[locale] || item.alt.ru}
                   fill
-                  className="object-cover transition-all duration-700 md:saturate-[0.92] group-hover:saturate-100 group-hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 400px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 420px"
+                  quality={75}
                 />
 
-                {/* Gentle Hover Gradient Overlay */}
+                {/* Hover Gradient Overlay (Desktop) */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                {/* Mobile permanent subtle bottom gradient */}
-                <div className="md:hidden absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                {/* Mobile subtle bottom gradient */}
+                <div className="md:hidden absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
 
-                {/* Top Corner Badge */}
-                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-                  <div className="p-2 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/20">
+                {/* Top Corner Expand Badge */}
+                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+                  <div className="p-2 rounded-full bg-black/55 text-white border border-white/20">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
                 </div>
 
-                {/* Bottom Caption on Hover (Desktop) / Touch (Mobile) */}
-                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5 text-white z-10 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                {/* Bottom Caption */}
+                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5 text-white z-10 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-[opacity,transform] duration-300">
                   <span className="text-[10px] font-mono tracking-widest uppercase text-gold-light block mb-0.5">
                     {item.category}
                   </span>
@@ -135,7 +157,7 @@ export default function Gallery({ locale }: GalleryProps) {
                     {item.caption[locale] || item.caption.ru}
                   </p>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -144,11 +166,14 @@ export default function Gallery({ locale }: GalleryProps) {
         {activeCategory === "all" && (
           <div className="mt-12 text-center">
             <button
+              type="button"
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 hover:border-gold text-espresso hover:text-gold text-xs font-semibold uppercase tracking-widest transition-all duration-300 shadow-sm"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 hover:border-gold text-espresso hover:text-gold text-xs font-semibold uppercase tracking-widest transition-colors duration-200 shadow-sm"
             >
               <Layers className="w-4 h-4 text-gold" />
-              <span>{showAll ? t.common.showLessPhotos : t.common.viewAllPhotos}</span>
+              <span>
+                {showAll ? t.common.showLessPhotos : t.common.viewAllPhotos}
+              </span>
             </button>
           </div>
         )}

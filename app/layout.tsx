@@ -1,5 +1,21 @@
 import type { Metadata } from "next";
+import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://qazbekscoffee.kz"),
@@ -18,7 +34,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Қазыбек" }],
   openGraph: {
     title: "QAZBEK’S COFFEE · Кофейное ателье",
-    description: "Искусство в каждой чашке. Основано в 2024 году бариста Қазыбеком.",
+    description:
+      "Искусство в каждой чашке. Основано в 2024 году бариста Қазыбеком.",
     url: "https://qazbekscoffee.kz",
     siteName: "QAZBEK’S COFFEE",
     images: [
@@ -44,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru">
+    <html lang="ru" className={`${manrope.variable} ${playfair.variable}`}>
       <body className="antialiased selection:bg-gold/30 selection:text-espresso">
         {children}
       </body>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -24,18 +24,54 @@ export default function Header({ locale }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const scrolledRef = useRef(false);
+  const progressRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const t = translations[locale];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+    let rafId = 0;
+
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const isScrolled = y > 40;
+      if (isScrolled !== scrolledRef.current) {
+        scrolledRef.current = isScrolled;
+        setScrolled(isScrolled);
+      }
+
+      if (progressRef.current) {
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  // Compute equivalent URL when switching locale
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [langMenuOpen]);
+
   const getLocaleUrl = (newLocale: Locale) => {
     const segments = pathname.split("/").filter(Boolean);
     if (segments.length === 0) return `/${newLocale}`;
@@ -43,12 +79,23 @@ export default function Header({ locale }: HeaderProps) {
     return `/${segments.join("/")}`;
   };
 
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const isStory = pathname.startsWith(`/${locale}/story`);
+  const isTraining = pathname.startsWith(`/${locale}/training`);
+
+  const navLinkClass = (active: boolean) =>
+    `py-1 relative transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:bg-gold after:transition-[width] after:duration-300 ${
+      active
+        ? "text-gold after:w-full"
+        : "hover:text-gold after:w-0 hover:after:w-full"
+    }`;
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,padding,box-shadow,border-color] duration-300 ${
           scrolled
-            ? "bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#29241E]/10 py-3 shadow-sm"
+            ? "bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#29241E]/10 py-3 shadow-sm"
             : "bg-transparent py-5 md:py-6"
         }`}
       >
@@ -56,10 +103,10 @@ export default function Header({ locale }: HeaderProps) {
           {/* Logo & Brand Wordmark */}
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full"
             aria-label="QAZBEK'S COFFEE"
           >
-            <div className="relative w-10 h-10 md:w-11 md:h-11 rounded-full overflow-hidden border border-gold/40 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <div className="relative w-10 h-10 md:w-11 md:h-11 rounded-full overflow-hidden border border-gold/40 shadow-sm transition-transform duration-300 group-hover:scale-105 bg-cream-200">
               <Image
                 src="/images/logo.jpg"
                 alt="QAZBEK'S COFFEE Logo"
@@ -81,52 +128,36 @@ export default function Header({ locale }: HeaderProps) {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-[13px] uppercase tracking-wider font-semibold text-espresso/80">
-            <Link
-              href={`/${locale}`}
-              className="hover:text-gold transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all"
-            >
+            <Link href={`/${locale}`} className={navLinkClass(isHome)}>
               {t.nav.home}
             </Link>
-            <Link
-              href={`/${locale}/story`}
-              className="hover:text-gold transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all"
-            >
+            <Link href={`/${locale}/story`} className={navLinkClass(isStory)}>
               {t.nav.story}
             </Link>
-            <Link
-              href={`/${locale}#culture`}
-              className="hover:text-gold transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all"
-            >
+            <Link href={`/${locale}#culture`} className={navLinkClass(false)}>
               {t.nav.culture}
             </Link>
-            <Link
-              href={`/${locale}#gallery`}
-              className="hover:text-gold transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all"
-            >
+            <Link href={`/${locale}#gallery`} className={navLinkClass(false)}>
               {t.nav.gallery}
             </Link>
             <Link
               href={`/${locale}/training`}
-              className="hover:text-gold transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all"
+              className={navLinkClass(isTraining)}
             >
               {t.nav.training}
             </Link>
-            <Link
-              href={`/${locale}#contacts`}
-              className="hover:text-gold transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all"
-            >
+            <Link href={`/${locale}#contacts`} className={navLinkClass(false)}>
               {t.nav.contacts}
             </Link>
           </nav>
 
           {/* Right Actions: 2GIS Route Button, Language Switcher, Drawer Trigger */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Direct 2GIS Route link on desktop */}
+          <div className="flex items-center gap-2.5 sm:gap-3.5">
             <a
               href={siteConfig.twoGisUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-all"
+              className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors"
             >
               <Compass className="w-3.5 h-3.5 text-gold" />
               <span>2GIS</span>
@@ -135,14 +166,19 @@ export default function Header({ locale }: HeaderProps) {
             {/* Language Selector Dropdown */}
             <div className="relative">
               <button
+                type="button"
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-200/60 hover:bg-cream-200 text-espresso text-xs font-semibold tracking-wider transition-colors border border-[#29241E]/10"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-200/70 hover:bg-cream-200 text-espresso text-xs font-semibold tracking-wider transition-colors border border-[#29241E]/10"
                 aria-expanded={langMenuOpen}
                 aria-label="Select Language"
               >
                 <Globe className="w-3.5 h-3.5 text-espresso/70" />
                 <span className="uppercase">{locale}</span>
-                <ChevronDown className="w-3 h-3 text-espresso/50" />
+                <ChevronDown
+                  className={`w-3 h-3 text-espresso/50 transition-transform duration-200 ${
+                    langMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
 
               {langMenuOpen && (
@@ -151,7 +187,7 @@ export default function Header({ locale }: HeaderProps) {
                     className="fixed inset-0 z-50"
                     onClick={() => setLangMenuOpen(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-36 bg-[#FAF7F2] rounded-xl shadow-editorial border border-[#29241E]/10 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-200">
+                  <div className="absolute right-0 mt-2 w-36 bg-[#FAF7F2] rounded-xl shadow-editorial border border-[#29241E]/10 py-1.5 z-50 animate-fade-in">
                     {languages.map((lang) => (
                       <Link
                         key={lang.code}
@@ -176,6 +212,7 @@ export default function Header({ locale }: HeaderProps) {
 
             {/* Mobile / Universal Menu Drawer Button */}
             <button
+              type="button"
               onClick={() => setDrawerOpen(true)}
               className="p-2 rounded-full hover:bg-cream-200/70 text-espresso transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               aria-label="Open Navigation Drawer"
@@ -184,9 +221,15 @@ export default function Header({ locale }: HeaderProps) {
             </button>
           </div>
         </div>
+
+        {/* GPU-accelerated reading progress bar */}
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-gold-dark via-gold to-gold-light origin-left scale-x-0 pointer-events-none"
+        />
       </header>
 
-      {/* Right-Side Slide Drawer */}
       <Drawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}

@@ -13,6 +13,32 @@ interface StoryPageProps {
   }>;
 }
 
+const storyExtras: Record<
+  Locale,
+  { founderRole: string; principlesHeading: string; baristaTitle: string }
+> = {
+  ru: {
+    founderRole: "Қазыбек · Основатель и шеф-бариста",
+    principlesHeading: "Три принципа QAZBEK’S COFFEE",
+    baristaTitle: "шеф-бариста",
+  },
+  kk: {
+    founderRole: "Қазыбек · Негізін қалаушы және бас бариста",
+    principlesHeading: "QAZBEK’S COFFEE үш қағидасы",
+    baristaTitle: "бас бариста",
+  },
+  en: {
+    founderRole: "Qazybek · Founder & Head Barista",
+    principlesHeading: "Three Principles of QAZBEK’S COFFEE",
+    baristaTitle: "Head Barista",
+  },
+  tr: {
+    founderRole: "Qazybek · Kurucu ve Baş Barista",
+    principlesHeading: "QAZBEK’S COFFEE’nin Üç İlkesi",
+    baristaTitle: "Baş Barista",
+  },
+};
+
 export function generateStaticParams() {
   return [
     { locale: "ru" },
@@ -31,6 +57,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
   const currentLocale = locale as Locale;
   const t = translations[currentLocale];
+  const extra = storyExtras[currentLocale];
 
   return (
     <article className="pt-28 md:pt-36 pb-24 bg-[#F5F0E7]">
@@ -54,11 +81,11 @@ export default async function StoryPage({ params }: StoryPageProps) {
               <span>{t.storyPage.heroTag}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-espresso uppercase leading-[1.02]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-espresso uppercase leading-[1.02]">
               {t.storyPage.heroHeadline}
             </h1>
 
-            <p className="text-base sm:text-lg text-espresso/80 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-espresso/80 leading-relaxed font-normal">
               {t.storyPage.p1}
             </p>
 
@@ -77,13 +104,14 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
           {/* Dominant Real Photograph of Қазыбек */}
           <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-espresso border-2 border-[#FAF7F2]">
+            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-[#E5DDD0] border-2 border-[#FAF7F2]">
               <Image
                 src="/images/founder/kazybek-barista.jpg"
                 alt="Қазыбек — основатель QAZBEK'S COFFEE"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 500px"
+                quality={82}
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none" />
@@ -91,9 +119,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
                 <span className="text-[10px] font-mono tracking-widest uppercase text-gold-light">
                   ATELIER KAZAKHSTAN · EST. 2024
                 </span>
-                <p className="text-sm font-bold mt-1">
-                  Қазыбек · Основатель и шеф-бариста
-                </p>
+                <p className="text-sm font-bold mt-1">{extra.founderRole}</p>
               </div>
             </div>
           </div>
@@ -105,8 +131,8 @@ export default async function StoryPage({ params }: StoryPageProps) {
             <span className="text-xs font-mono uppercase tracking-widest text-gold block mb-2">
               FOUNDING ETHOS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase text-espresso tracking-tight">
-              Три принципа QAZBEK’S COFFEE
+            <h2 className="text-3xl sm:text-4xl font-extrabold uppercase text-espresso tracking-tight">
+              {extra.principlesHeading}
             </h2>
           </div>
 
@@ -157,30 +183,37 @@ export default async function StoryPage({ params }: StoryPageProps) {
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10">
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10 bg-[#E5DDD0]">
               <Image
                 src="/images/gallery/06-books-culture.jpg"
                 alt="Книги в кофейне"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 50vw, 300px"
+                quality={78}
               />
             </div>
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10 mt-6">
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10 mt-6 bg-[#E5DDD0]">
               <Image
                 src="/images/gallery/03-david-bust-coffee.jpg"
                 alt="Бюст Давида"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 50vw, 300px"
+                quality={78}
               />
             </div>
           </div>
         </div>
 
         {/* Founder Manifesto Quote Block */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-[#1B1713] text-[#FAF7F2] shadow-2xl relative overflow-hidden my-16">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
+        <div
+          className="p-8 sm:p-12 rounded-3xl bg-[#1B1713] text-[#FAF7F2] shadow-2xl relative overflow-hidden my-16"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 85% 15%, rgba(167, 134, 80, 0.16), transparent 50%)",
+          }}
+        >
           <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
             <span className="text-xs font-mono uppercase tracking-widest text-gold block">
               {t.storyPage.quoteTitle}
@@ -190,7 +223,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
             </p>
             <div className="pt-2">
               <span className="text-xs font-mono uppercase tracking-widest text-gold-light">
-                — {siteConfig.founder}, шеф-бариста
+                — {siteConfig.founder}, {extra.baristaTitle}
               </span>
             </div>
           </div>
@@ -200,7 +233,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
         <div className="text-center pt-8">
           <Link
             href={`/${currentLocale}/training`}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-widest hover:bg-gold-dark transition-all duration-300 shadow-md group"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-widest hover:bg-gold-dark transition-colors duration-300 shadow-md group"
           >
             <span>{t.storyPage.ctaTraining}</span>
             <ArrowRight className="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform" />
