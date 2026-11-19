@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig } from "@/content/site";
 import { Compass, Sparkles, ArrowUpRight, ArrowDown } from "lucide-react";
-import LiveStatus from "./live-status";
 
 interface HeroProps {
   locale: Locale;
@@ -14,7 +13,7 @@ export default function Hero({ locale }: HeroProps) {
   const t = translations[locale];
 
   return (
-    <section className="relative min-h-[92vh] md:min-h-screen bg-[#F5F0E7] flex flex-col justify-between pt-28 md:pt-36 pb-12 md:pb-16 overflow-hidden">
+    <section className="relative min-h-[88vh] md:min-h-screen bg-[#F5F0E7] flex flex-col justify-between pt-28 md:pt-36 pb-12 md:pb-16 overflow-hidden">
       {/* Subtle Warm Radial Glow (Zero GPU blur cost) */}
       <div
         aria-hidden="true"
@@ -39,20 +38,8 @@ export default function Hero({ locale }: HeroProps) {
       </div>
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12 w-full flex-1 flex flex-col justify-between">
-        {/* Top Badges & Live Status */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-gold/30 shadow-sm text-[11px] font-bold uppercase tracking-widest text-espresso">
-            <span className="w-2 h-2 rounded-full bg-gold" />
-            <span>{t.hero.badge}</span>
-            <span className="text-espresso/30">/</span>
-            <span className="text-gold font-semibold">{t.common.est}</span>
-          </div>
-
-          <LiveStatus locale={locale} fallbackLabel={t.hero.statusOpen} />
-        </div>
-
         {/* Central Composition: Bold Display Typography + Unobstructed Photo Card */}
-        <div className="relative my-auto py-4 md:py-8">
+        <div className="relative my-auto py-6 md:py-12">
           {/* Layer 1: Giant Display Typography (Golos Text ExtraBold) */}
           <div className="select-none pointer-events-none">
             <h1 className="font-extrabold tracking-tight text-espresso uppercase leading-[0.94] text-[12.5vw] sm:text-[11vw] md:text-[8.8vw] lg:text-[7.2rem]">
