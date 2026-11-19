@@ -25,89 +25,128 @@ export default function Hero({ locale }: HeroProps) {
       />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-10 lg:gap-14 items-center">
-          {/* Text Column: Clean, balanced hierarchy on both phone and desktop */}
-          <div className="md:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-6">
-            <h1 className="font-extrabold tracking-tight text-espresso uppercase leading-[0.98] text-[2.2rem] sm:text-[3.25rem] md:text-[3.75rem] lg:text-[4.75rem]">
-              <span className="block text-espresso">
+        {/* ================= MOBILE EDITORIAL HERO (Layered Headline + Overlapping Portrait) ================= */}
+        <div className="md:hidden flex flex-col">
+          {/* Giant Magazine Headline */}
+          <div className="select-none pointer-events-none">
+            <h1 className="font-extrabold tracking-tight text-espresso uppercase leading-[0.93] text-[13vw] sm:text-[11.5vw]">
+              <span className="block text-espresso/95">
                 {t.hero.headlinePart1}
               </span>
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-espresso via-espresso to-gold-dark">
                 {t.hero.headlinePart2}
               </span>
             </h1>
+          </div>
 
-            <p className="text-[14px] sm:text-base lg:text-lg text-espresso/80 leading-relaxed max-w-xl font-normal">
-              {t.hero.supporting}
-            </p>
+          {/* Overlapping Minimalist Portrait Photo (Matches reference Image 3) */}
+          <div className="relative -mt-6 sm:-mt-9 w-[86%] max-w-[350px] mx-auto z-20">
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#FAF7F2] shadow-2xl bg-[#E5DDD0]">
+              <Image
+                src="/images/hero/hero-latte-art.jpg"
+                alt="QAZBEK'S COFFEE — Латте-арт"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 86vw, 350px"
+                priority
+                quality={82}
+              />
 
-            {/* Mobile-only Full-Width Hero Photo (sits cleanly between text and buttons!) */}
-            <div className="md:hidden pt-1">
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#FAF7F2] shadow-xl bg-[#E5DDD0]">
-                <Image
-                  src="/images/hero/hero-latte-art.jpg"
-                  alt="QAZBEK'S COFFEE — Латте-арт"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 92vw, 440px"
-                  priority
-                  quality={82}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-black/20 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-black/10 pointer-events-none" />
 
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-white">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 border border-white/15">
-                    <Sparkles className="w-3 h-3 text-gold-light" />
-                    <span className="font-semibold text-[11px]">
-                      {t.common.founderName}
-                    </span>
-                  </div>
-                  <span className="tabular-nums font-semibold text-[11px] text-white/90 bg-black/40 px-2.5 py-1 rounded-full">
-                    {siteConfig.openingHours.daily}
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Sparkles className="w-3.5 h-3.5 text-gold-light flex-shrink-0" />
+                  <span className="font-semibold tracking-wider uppercase text-[11px] truncate">
+                    {t.common.founderName} · BARISTA
                   </span>
                 </div>
-
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                  <p className="text-[10px] uppercase tracking-wider text-gold-light font-semibold">
-                    {t.hero.hoursTag}
-                  </p>
-                  <p className="text-xs font-bold mt-0.5 leading-snug">
-                    {t.common.openDaily} · {t.common.dailyShort}
-                  </p>
-                </div>
+                <span className="tabular-nums text-[10px] text-white/75 flex-shrink-0">
+                  {siteConfig.openingHours.daily}
+                </span>
               </div>
             </div>
+          </div>
 
-            {/* Craft Note */}
-            <p className="text-xs sm:text-sm font-semibold text-gold-dark flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
-              <span>{t.hero.craftNote}</span>
-            </p>
+          {/* Supporting Text + Symmetrical Action Buttons */}
+          <div className="mt-6 pt-5 border-t border-[#29241E]/10 space-y-4">
+            <div className="space-y-2">
+              <p className="text-[14px] sm:text-[15px] text-espresso/80 leading-relaxed font-normal">
+                {t.hero.supporting}
+              </p>
+              <p className="text-xs font-semibold text-gold-dark flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
+                <span>{t.hero.craftNote}</span>
+              </p>
+            </div>
 
-            {/* Symmetrical Side-by-Side Buttons on Mobile, Inline on Desktop */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1">
+            <div className="grid grid-cols-2 gap-2.5">
               <a
                 href={siteConfig.twoGisUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-[11px] sm:text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-[11px] uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-md"
               >
-                <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0 group-hover:rotate-45 transition-transform duration-300" />
+                <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
                 <span className="truncate">{t.hero.ctaRoute}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-gold/80 hidden sm:inline flex-shrink-0" />
               </a>
 
               <Link
                 href={`/${locale}/story`}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-[11px] sm:text-xs uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
+                className="inline-flex items-center justify-center px-3.5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-[11px] uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
               >
                 <span className="truncate">{t.hero.ctaStory}</span>
               </Link>
             </div>
           </div>
+        </div>
 
-          {/* Desktop Photo Column: Clean Symmetrical Portrait Card */}
-          <div className="hidden md:block md:col-span-5">
+        {/* ================= DESKTOP SYMMETRICAL HERO ================= */}
+        <div className="hidden md:grid md:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="md:col-span-7 flex flex-col justify-center space-y-6">
+            <h2
+              aria-hidden="true"
+              className="font-extrabold tracking-tight text-espresso uppercase leading-[0.96] md:text-[3.75rem] lg:text-[4.75rem]"
+            >
+              <span className="block text-espresso">
+                {t.hero.headlinePart1}
+              </span>
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-espresso via-espresso to-gold-dark">
+                {t.hero.headlinePart2}
+              </span>
+            </h2>
+
+            <p className="text-base lg:text-lg text-espresso/80 leading-relaxed max-w-xl font-normal">
+              {t.hero.supporting}
+            </p>
+
+            <p className="text-sm font-semibold text-gold-dark flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
+              <span>{t.hero.craftNote}</span>
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <a
+                href={siteConfig.twoGisUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
+              >
+                <Compass className="w-4 h-4 text-gold flex-shrink-0 group-hover:rotate-45 transition-transform duration-300" />
+                <span>{t.hero.ctaRoute}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-gold/80 flex-shrink-0" />
+              </a>
+
+              <Link
+                href={`/${locale}/story`}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-xs uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
+              >
+                <span>{t.hero.ctaStory}</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="md:col-span-5">
             <div className="relative group max-w-[440px] ml-auto">
               <div
                 aria-hidden="true"
@@ -125,27 +164,18 @@ export default function Hero({ locale }: HeroProps) {
                   quality={82}
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-black/20 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-black/10 pointer-events-none" />
 
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white text-xs">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-white/15">
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+                  <div className="flex items-center gap-2">
                     <Sparkles className="w-3.5 h-3.5 text-gold-light" />
-                    <span className="font-semibold tracking-wide text-[11px]">
-                      {t.common.founderName}
+                    <span className="font-semibold tracking-wider uppercase text-xs">
+                      {t.common.founderName} · BARISTA
                     </span>
                   </div>
-                  <span className="tabular-nums font-semibold text-[11px] text-white/90 bg-black/40 px-2.5 py-1 rounded-full">
+                  <span className="tabular-nums text-xs text-white/80">
                     {siteConfig.openingHours.daily}
                   </span>
-                </div>
-
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <p className="text-[11px] uppercase tracking-wider text-gold-light font-semibold">
-                    {t.hero.hoursTag}
-                  </p>
-                  <p className="text-sm font-bold mt-0.5 leading-snug">
-                    {t.common.openDaily} · {t.common.dailyShort}
-                  </p>
                 </div>
               </div>
             </div>

@@ -251,14 +251,16 @@ export default function ReviewForm({ locale }: ReviewFormProps) {
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark disabled:opacity-60 transition-colors shadow-md"
-      >
-        <Send className="w-4 h-4 text-gold" />
-        <span>{status === "submitting" ? c.sending : c.submit}</span>
-      </button>
+      <div className="pt-1">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark disabled:opacity-60 transition-colors shadow-md"
+        >
+          <Send className="w-4 h-4 text-gold" />
+          <span>{status === "submitting" ? c.sending : c.submit}</span>
+        </button>
+      </div>
     </form>
   );
 }
