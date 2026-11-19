@@ -13,13 +13,6 @@ interface TrainingPageProps {
   }>;
 }
 
-const formatBadges: Record<Locale, string> = {
-  ru: "100% ПРАКТИЧЕСКИЙ ФОРМАТ",
-  kk: "100% ПРАКТИКАЛЫҚ ФОРМАТ",
-  en: "100% HANDS-ON PRACTICE",
-  tr: "%100 PRATİK EĞİTİM FORMATI",
-};
-
 export function generateStaticParams() {
   return [
     { locale: "ru" },
@@ -46,7 +39,7 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
         <div className="mb-8">
           <Link
             href={`/${currentLocale}`}
-            className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-wider text-espresso/60 hover:text-gold transition-colors"
+            className="inline-flex items-center gap-2 text-xs uppercase font-semibold tracking-wider text-espresso/60 hover:text-gold transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t.common.backToHome}</span>
@@ -55,12 +48,12 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
 
         {/* Hero Section */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-mono uppercase font-bold tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/15 text-gold-dark text-xs uppercase font-bold tracking-widest mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{t.trainingPage.heroTag}</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-espresso uppercase leading-[1.06] mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-espresso uppercase leading-[1.06] mb-6">
             {t.trainingPage.heroHeadline}
           </h1>
 
@@ -72,14 +65,14 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
         {/* Format Feature Card */}
         <div className="p-8 sm:p-10 rounded-3xl bg-[#FAF7F2] border border-gold/30 shadow-editorial mb-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-8 space-y-3">
-            <div className="flex items-center gap-2 text-gold font-mono text-xs uppercase font-bold tracking-wider">
-              <Target className="w-4 h-4" />
-              <span>{formatBadges[currentLocale]}</span>
+            <div className="flex items-center gap-2 text-gold-dark text-xs uppercase font-bold tracking-wider">
+              <Target className="w-4 h-4 text-gold" />
+              <span>{t.trainingPage.formatBadge}</span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-espresso tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-espresso tracking-tight">
               {t.trainingPage.formatTitle}
             </h2>
-            <p className="text-sm sm:text-base text-espresso/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-espresso/80 leading-relaxed font-normal">
               {t.trainingPage.formatDesc}
             </p>
           </div>
@@ -100,10 +93,10 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
         {/* Modules Grid */}
         <div className="mb-20">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono uppercase tracking-widest text-gold block mb-2">
-              CURRICULUM
+            <span className="text-xs font-bold uppercase tracking-widest text-gold block mb-2">
+              {t.trainingPage.modulesTag}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-espresso tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold uppercase text-espresso tracking-tight">
               {t.trainingPage.modulesTitle}
             </h2>
           </div>
@@ -114,13 +107,13 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
                 key={index}
                 className="p-8 rounded-2xl bg-[#FAF7F2] border border-gold/20 shadow-sm hover:border-gold transition-colors space-y-3"
               >
-                <span className="text-xs font-mono text-gold font-bold">
-                  MODULE 0{index + 1}
+                <span className="tabular-nums text-xs text-gold font-bold">
+                  0{index + 1}
                 </span>
                 <h3 className="text-xl font-bold uppercase tracking-tight text-espresso">
                   {mod.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-espresso/70 leading-relaxed">
+                <p className="text-xs sm:text-sm text-espresso/75 leading-relaxed font-normal">
                   {mod.desc}
                 </p>
               </div>
@@ -130,50 +123,38 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
 
         {/* Visual Proof: Photos of Equipment & Flavor Wheel */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-20">
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10 bg-[#E5DDD0]">
-            <Image
-              src="/images/training/espresso-dial.jpg"
-              alt="Настройка эспрессо машины"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-              quality={78}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-4 left-4 text-xs font-mono uppercase text-white font-bold">
-              Commercial Machinery
-            </span>
-          </div>
-
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10 bg-[#E5DDD0]">
-            <Image
-              src="/images/training/flavor-wheel.jpg"
-              alt="Колесо вкусов SCA"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-              quality={78}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-4 left-4 text-xs font-mono uppercase text-white font-bold">
-              SCA Sensory Wheel
-            </span>
-          </div>
-
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10 bg-[#E5DDD0]">
-            <Image
-              src="/images/training/barista-craft.jpg"
-              alt="Ручное заваривание"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-              quality={78}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-4 left-4 text-xs font-mono uppercase text-white font-bold">
-              V60 Craft Mastery
-            </span>
-          </div>
+          {[
+            {
+              src: "/images/training/espresso-dial.jpg",
+              label: t.trainingPage.photoLabels[0],
+            },
+            {
+              src: "/images/training/flavor-wheel.jpg",
+              label: t.trainingPage.photoLabels[1],
+            },
+            {
+              src: "/images/training/barista-craft.jpg",
+              label: t.trainingPage.photoLabels[2],
+            },
+          ].map((photo, idx) => (
+            <div
+              key={idx}
+              className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-[#29241E]/10 bg-[#E5DDD0]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.label}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 33vw"
+                quality={78}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+              <span className="absolute bottom-4 left-4 right-4 text-xs sm:text-sm font-bold text-white">
+                {photo.label}
+              </span>
+            </div>
+          ))}
         </div>
 
         {/* Contact & Consultation Booking Box */}
@@ -185,11 +166,11 @@ export default async function TrainingPage({ params }: TrainingPageProps) {
           }}
         >
           <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-gold block">
-              DIRECT INQUIRY
+            <span className="text-xs font-bold uppercase tracking-widest text-gold block">
+              {t.trainingPage.inquiryTag}
             </span>
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-white">
               {t.trainingPage.inquiryTitle}
             </h2>
 

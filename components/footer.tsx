@@ -12,17 +12,8 @@ interface FooterProps {
   locale: Locale;
 }
 
-const footerExtras: Record<Locale, { backToTop: string; personalBlog: string }> =
-  {
-    ru: { backToTop: "В начало страницы", personalBlog: "Личный блог" },
-    kk: { backToTop: "Беттің басына", personalBlog: "Жеке блог" },
-    en: { backToTop: "Back to top", personalBlog: "Personal blog" },
-    tr: { backToTop: "Yukarı çık", personalBlog: "Kişisel blog" },
-  };
-
 export default function Footer({ locale }: FooterProps) {
   const t = translations[locale];
-  const extra = footerExtras[locale];
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -46,30 +37,30 @@ export default function Footer({ locale }: FooterProps) {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-base tracking-wider uppercase">
+                <span className="font-extrabold text-base tracking-wide uppercase">
                   QAZBEK’S COFFEE
                 </span>
-                <span className="text-[10px] text-gold tracking-widest uppercase">
-                  EST. 2024 · KAZAKHSTAN
+                <span className="text-[10px] text-gold font-semibold tracking-widest uppercase">
+                  {t.common.est}
                 </span>
               </div>
             </div>
 
-            <p className="text-xl sm:text-2xl font-serif italic text-gold-light">
+            <p className="text-xl sm:text-2xl font-bold text-gold-light">
               {t.footer.quote}
             </p>
 
-            <p className="text-xs text-[#FAF7F2]/60 max-w-sm leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#FAF7F2]/65 max-w-sm leading-relaxed font-normal">
               {t.footer.craftDeclaration}
             </p>
           </div>
 
           {/* Quick Nav Links */}
           <div className="md:col-span-3 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-gold block">
-              NAVIGATION
+            <span className="text-xs font-bold uppercase tracking-widest text-gold block">
+              {t.footer.navTitle}
             </span>
-            <ul className="space-y-2 text-xs font-medium text-[#FAF7F2]/80 uppercase tracking-wider">
+            <ul className="space-y-2.5 text-xs font-medium text-[#FAF7F2]/80 uppercase tracking-wider">
               <li>
                 <Link
                   href={`/${locale}`}
@@ -84,14 +75,6 @@ export default function Footer({ locale }: FooterProps) {
                   className="hover:text-gold transition-colors"
                 >
                   {t.nav.story}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}#culture`}
-                  className="hover:text-gold transition-colors"
-                >
-                  {t.nav.culture}
                 </Link>
               </li>
               <li>
@@ -123,11 +106,11 @@ export default function Footer({ locale }: FooterProps) {
 
           {/* Socials & Location */}
           <div className="md:col-span-4 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-gold block">
-              CONNECT & VISIT
+            <span className="text-xs font-bold uppercase tracking-widest text-gold block">
+              {t.footer.connectTitle}
             </span>
 
-            <div className="space-y-2.5 text-xs text-[#FAF7F2]/80">
+            <div className="space-y-2.5 text-xs text-[#FAF7F2]/80 font-normal">
               <a
                 href={siteConfig.instagram.coffee}
                 target="_blank"
@@ -145,7 +128,9 @@ export default function Footer({ locale }: FooterProps) {
                 className="flex items-center gap-2 hover:text-gold transition-colors"
               >
                 <Instagram className="w-4 h-4 text-gold" />
-                <span>@barista_kazybek ({extra.personalBlog})</span>
+                <span>
+                  @barista_kazybek ({t.footer.personalBlog})
+                </span>
               </a>
 
               <a
@@ -164,10 +149,10 @@ export default function Footer({ locale }: FooterProps) {
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-gold hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-white transition-colors"
               >
                 <ArrowUp className="w-3.5 h-3.5" />
-                <span>{extra.backToTop}</span>
+                <span>{t.footer.backToTop}</span>
               </button>
             </div>
           </div>
@@ -175,13 +160,13 @@ export default function Footer({ locale }: FooterProps) {
 
         {/* Oversized Brand Statement for Signature Recall */}
         <div className="py-12 md:py-16 text-center select-none overflow-hidden">
-          <span className="font-display font-bold tracking-tight text-[#FAF7F2]/10 uppercase text-[11vw] md:text-[9.5vw] lg:text-[8.5rem] leading-none block whitespace-nowrap">
+          <span className="font-extrabold tracking-tight text-[#FAF7F2]/10 uppercase text-[11vw] md:text-[9.5vw] lg:text-[8.5rem] leading-none block whitespace-nowrap">
             QAZBEK’S COFFEE
           </span>
         </div>
 
         {/* Bottom Legal & Privacy Note */}
-        <div className="pt-6 border-t border-[#FAF7F2]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/50 font-mono">
+        <div className="pt-6 border-t border-[#FAF7F2]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/50">
           <p>
             © {new Date().getFullYear()} QAZBEK’S COFFEE. {t.footer.rights}
           </p>

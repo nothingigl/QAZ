@@ -19,6 +19,14 @@ export default function Gallery({ locale }: GalleryProps) {
 
   const t = translations[locale];
 
+  const categoryLabels: Record<string, string> = {
+    drinks: t.gallery.filterDrinks,
+    craft: t.gallery.filterCraft,
+    space: t.gallery.filterSpace,
+    culture: t.gallery.filterCulture,
+    founder: t.common.founderName,
+  };
+
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: galleryItems.length };
     for (const item of galleryItems) {
@@ -52,12 +60,12 @@ export default function Gallery({ locale }: GalleryProps) {
   return (
     <section
       id="gallery"
-      className="cv-auto py-24 md:py-36 bg-[#F5F0E7] border-t border-[#29241E]/10"
+      className="cv-auto py-20 md:py-32 bg-[#F5F0E7] border-t border-[#29241E]/10"
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-6">
-          <span className="font-mono text-xs font-bold text-gold tracking-widest">
+          <span className="tabular-nums text-xs font-bold text-gold tracking-widest">
             {t.gallery.sectionNum}
           </span>
           <span className="w-8 h-[1px] bg-gold/50" />
@@ -69,10 +77,10 @@ export default function Gallery({ locale }: GalleryProps) {
         {/* Section Heading & Category Filters */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-espresso uppercase leading-[1.08]">
+            <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-espresso uppercase leading-[1.08]">
               {t.gallery.headline}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-espresso/70 max-w-xl">
+            <p className="mt-3 text-sm sm:text-base text-espresso/75 max-w-xl font-normal">
               {t.gallery.subheadline}
             </p>
           </div>
@@ -90,7 +98,7 @@ export default function Gallery({ locale }: GalleryProps) {
                     setActiveCategory(c.key);
                     if (c.key !== "all") setShowAll(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
                     isActive
                       ? "bg-espresso text-[#FAF7F2] shadow-sm"
                       : "bg-[#FAF7F2] text-espresso/75 hover:text-espresso hover:bg-cream-200 border border-[#29241E]/10"
@@ -98,7 +106,7 @@ export default function Gallery({ locale }: GalleryProps) {
                 >
                   <span>{c.label}</span>
                   <span
-                    className={`font-mono text-[10px] ${
+                    className={`tabular-nums text-[11px] font-medium ${
                       isActive ? "text-gold-light" : "text-espresso/40"
                     }`}
                   >
@@ -125,7 +133,6 @@ export default function Gallery({ locale }: GalleryProps) {
                 onClick={() => openLightbox(item)}
                 className={`group relative text-left rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer bg-[#E5DDD0] shadow-editorial hover:shadow-editorial-hover transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${spanClass} aspect-[4/5] sm:aspect-auto sm:min-h-[280px] md:min-h-[340px]`}
               >
-                {/* Clean GPU-friendly Image (no CSS saturate filter!) */}
                 <Image
                   src={item.src}
                   alt={item.alt[locale] || item.alt.ru}
@@ -135,23 +142,18 @@ export default function Gallery({ locale }: GalleryProps) {
                   quality={75}
                 />
 
-                {/* Hover Gradient Overlay (Desktop) */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-                {/* Mobile subtle bottom gradient */}
                 <div className="md:hidden absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
 
-                {/* Top Corner Expand Badge */}
                 <div className="absolute top-3 right-3 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
                   <div className="p-2 rounded-full bg-black/55 text-white border border-white/20">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
                 </div>
 
-                {/* Bottom Caption */}
                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5 text-white z-10 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-[opacity,transform] duration-300">
-                  <span className="text-[10px] font-mono tracking-widest uppercase text-gold-light block mb-0.5">
-                    {item.category}
+                  <span className="text-[10px] font-semibold tracking-wider uppercase text-gold-light block mb-0.5">
+                    {categoryLabels[item.category] || item.category}
                   </span>
                   <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-2">
                     {item.caption[locale] || item.caption.ru}
@@ -168,7 +170,7 @@ export default function Gallery({ locale }: GalleryProps) {
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 hover:border-gold text-espresso hover:text-gold text-xs font-semibold uppercase tracking-widest transition-colors duration-200 shadow-sm"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 hover:border-gold text-espresso hover:text-gold text-xs font-semibold uppercase tracking-wider transition-colors duration-200 shadow-sm"
             >
               <Layers className="w-4 h-4 text-gold" />
               <span>

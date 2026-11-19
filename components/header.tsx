@@ -44,7 +44,8 @@ export default function Header({ locale }: HeaderProps) {
       if (progressRef.current) {
         const docHeight =
           document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        const ratio =
+          docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
         progressRef.current.style.transform = `scaleX(${ratio})`;
       }
     };
@@ -117,11 +118,11 @@ export default function Header({ locale }: HeaderProps) {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-base md:text-lg tracking-wider text-espresso uppercase leading-tight group-hover:text-gold transition-colors">
+              <span className="font-extrabold text-base md:text-lg tracking-wide text-espresso uppercase leading-tight group-hover:text-gold transition-colors">
                 QAZBEK’S COFFEE
               </span>
               <span className="text-[10px] tracking-widest text-[#29241E]/60 uppercase font-medium">
-                EST. 2024 · ATELIER
+                {t.common.brandSubtitle}
               </span>
             </div>
           </Link>
@@ -133,9 +134,6 @@ export default function Header({ locale }: HeaderProps) {
             </Link>
             <Link href={`/${locale}/story`} className={navLinkClass(isStory)}>
               {t.nav.story}
-            </Link>
-            <Link href={`/${locale}#culture`} className={navLinkClass(false)}>
-              {t.nav.culture}
             </Link>
             <Link href={`/${locale}#gallery`} className={navLinkClass(false)}>
               {t.nav.gallery}
@@ -200,7 +198,7 @@ export default function Header({ locale }: HeaderProps) {
                         }`}
                       >
                         <span>{lang.native}</span>
-                        <span className="text-[10px] text-espresso/40 font-mono">
+                        <span className="text-[10px] text-espresso/40 font-semibold">
                           {lang.label}
                         </span>
                       </Link>

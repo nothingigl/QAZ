@@ -66,11 +66,11 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-sm tracking-wider uppercase text-espresso">
+                <span className="font-extrabold text-sm tracking-wide uppercase text-espresso">
                   QAZBEK’S COFFEE
                 </span>
-                <span className="text-[10px] text-espresso/50 tracking-widest uppercase">
-                  EST. 2024
+                <span className="text-[10px] text-espresso/55 tracking-widest uppercase font-medium">
+                  {t.common.est}
                 </span>
               </div>
             </div>
@@ -90,10 +90,9 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
             {[
               { href: `/${locale}`, label: t.nav.home, num: "01" },
               { href: `/${locale}/story`, label: t.nav.story, num: "02" },
-              { href: `/${locale}#culture`, label: t.nav.culture, num: "03" },
-              { href: `/${locale}#gallery`, label: t.nav.gallery, num: "04" },
-              { href: `/${locale}/training`, label: t.nav.training, num: "05" },
-              { href: `/${locale}#contacts`, label: t.nav.contacts, num: "06" },
+              { href: `/${locale}#gallery`, label: t.nav.gallery, num: "03" },
+              { href: `/${locale}/training`, label: t.nav.training, num: "04" },
+              { href: `/${locale}#contacts`, label: t.nav.contacts, num: "05" },
             ].map((item) => (
               <Link
                 key={item.num}
@@ -102,7 +101,7 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
                 className="group flex items-center justify-between text-xl font-bold tracking-tight text-espresso hover:text-gold transition-colors"
               >
                 <span>{item.label}</span>
-                <span className="text-xs font-mono text-espresso/30 group-hover:text-gold transition-colors">
+                <span className="text-xs tabular-nums font-medium text-espresso/30 group-hover:text-gold transition-colors">
                   {item.num}
                 </span>
               </Link>
@@ -112,12 +111,12 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
 
         {/* Bottom Details & Direct CTAs */}
         <div className="pt-6 border-t border-[#29241E]/10 space-y-4">
-          <div className="flex items-center gap-2.5 text-xs text-espresso/70">
+          <div className="flex items-center gap-2.5 text-xs text-espresso/75">
             <Clock className="w-4 h-4 text-gold flex-shrink-0" />
-            <span>{siteConfig.openingHours[locale]}</span>
+            <span>{t.common.openDaily}</span>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-espresso/70">
+          <div className="flex items-center gap-2.5 text-xs text-espresso/75">
             <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
             <span>{siteConfig.address[locale]}</span>
           </div>

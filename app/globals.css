@@ -12,20 +12,16 @@ body {
   background-color: #F5F0E7;
   color: #29241E;
   overflow-x: hidden;
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-golos), system-ui, sans-serif;
 }
 
-h1, h2 {
-  font-family: var(--font-display), Georgia, serif;
-}
-
-/* Defer off-screen rendering cost for heavy below-the-fold sections */
+/* Defer off-screen rendering cost for below-the-fold sections */
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: 1px 750px;
 }
 
-/* Lightweight fade-in animation (no external plugin needed) */
+/* Lightweight animations */
 @keyframes fadeInScale {
   from {
     opacity: 0;

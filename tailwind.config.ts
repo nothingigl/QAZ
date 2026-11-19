@@ -34,13 +34,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        /* Strictly 2 fonts across the entire site (full RU/KK/EN/TR support):
-           1) Display (Cormorant Garamond) for headings & brand wordmarks
-           2) Body (Manrope) for all other text including numbers/labels */
-        display: ["var(--font-display)", "Georgia", "serif"],
-        serif: ["var(--font-display)", "Georgia", "serif"],
-        sans: ["var(--font-body)", "system-ui", "sans-serif"],
-        mono: ["var(--font-body)", "system-ui", "sans-serif"],
+        /* Strictly ONE font family across the entire site (Golos Text):
+           full native Kazakh, Russian, English & Turkish support.
+           Hierarchy is built purely through font weights (400–800). */
+        display: ["var(--font-golos)", "system-ui", "sans-serif"],
+        serif: ["var(--font-golos)", "system-ui", "sans-serif"],
+        sans: ["var(--font-golos)", "system-ui", "sans-serif"],
+        mono: ["var(--font-golos)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         editorial: "0 20px 40px -15px rgba(27, 23, 19, 0.08)",
@@ -48,8 +48,8 @@ const config: Config = {
         glow: "0 0 40px rgba(167, 134, 80, 0.2)",
       },
       letterSpacing: {
-        widest: "0.2em",
-        ultra: "0.3em",
+        widest: "0.18em",
+        ultra: "0.26em",
       },
     },
   },

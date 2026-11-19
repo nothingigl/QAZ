@@ -10,13 +10,6 @@ interface HeroProps {
   locale: Locale;
 }
 
-const dailyShort: Record<Locale, string> = {
-  ru: "Ежедневно · без выходных",
-  kk: "Күн сайын · демалыссыз",
-  en: "Every day · 7 days a week",
-  tr: "Her gün · kesintisiz",
-};
-
 export default function Hero({ locale }: HeroProps) {
   const t = translations[locale];
 
@@ -46,24 +39,23 @@ export default function Hero({ locale }: HeroProps) {
       </div>
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12 w-full flex-1 flex flex-col justify-between">
-        {/* Top Badges & Metadata Bar */}
+        {/* Top Badges & Live Status */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-gold/30 shadow-sm text-[11px] font-bold uppercase tracking-widest text-espresso">
             <span className="w-2 h-2 rounded-full bg-gold" />
             <span>{t.hero.badge}</span>
             <span className="text-espresso/30">/</span>
-            <span className="text-gold font-mono">EST. 2024</span>
+            <span className="text-gold font-semibold">{t.common.est}</span>
           </div>
 
-          {/* Live Café Open/Closed Status */}
           <LiveStatus locale={locale} fallbackLabel={t.hero.statusOpen} />
         </div>
 
-        {/* Central Layered Composition: Display Typography + Overlapping Atelier Photo */}
+        {/* Central Composition: Bold Display Typography + Unobstructed Photo Card */}
         <div className="relative my-auto py-4 md:py-8">
-          {/* Layer 1: Giant Display Typography */}
+          {/* Layer 1: Giant Display Typography (Golos Text ExtraBold) */}
           <div className="select-none pointer-events-none">
-            <h1 className="font-display font-bold tracking-tight text-espresso uppercase leading-[0.94] text-[13vw] sm:text-[11.5vw] md:text-[9.2vw] lg:text-[7.5rem]">
+            <h1 className="font-extrabold tracking-tight text-espresso uppercase leading-[0.94] text-[12.5vw] sm:text-[11vw] md:text-[8.8vw] lg:text-[7.2rem]">
               <span className="block text-espresso/95">
                 {t.hero.headlinePart1}
               </span>
@@ -73,8 +65,8 @@ export default function Hero({ locale }: HeroProps) {
             </h1>
           </div>
 
-          {/* Layer 2: Overlapping Real Photo of Pegasus Latte Art */}
-          <div className="relative mt-[-6vw] sm:mt-[-8vw] md:mt-0 md:absolute md:top-1/2 md:right-4 lg:right-12 md:-translate-y-1/2 w-full max-w-[320px] sm:max-w-[370px] md:max-w-[400px] lg:max-w-[440px] mx-auto md:mx-0 z-20">
+          {/* Layer 2: Real Photo of Pegasus Latte Art (Zero overlapping widgets!) */}
+          <div className="relative mt-[-4vw] sm:mt-[-6vw] md:mt-0 md:absolute md:top-1/2 md:right-2 lg:right-8 md:-translate-y-1/2 w-full max-w-[320px] sm:max-w-[360px] md:max-w-[390px] lg:max-w-[430px] mx-auto md:mx-0 z-20">
             <div className="relative group">
               {/* Subtle Decorative Hairline Frame */}
               <div
@@ -86,42 +78,38 @@ export default function Hero({ locale }: HeroProps) {
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#FAF7F2] shadow-2xl bg-[#E5DDD0]">
                 <Image
                   src="/images/hero/hero-latte-art.jpg"
-                  alt="QAZBEK'S COFFEE — Silk Pegasus Latte Art"
+                  alt="QAZBEK'S COFFEE — Латте-арт"
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 320px, (max-width: 1024px) 400px, 440px"
+                  sizes="(max-width: 640px) 320px, (max-width: 1024px) 390px, 430px"
                   priority
                   quality={82}
                 />
 
-                {/* Subtle Vignette & Bottom Editorial Badge */}
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-black/10 pointer-events-none" />
+                {/* Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-black/20 pointer-events-none" />
 
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs">
-                  <div className="flex items-center gap-2">
+                {/* Top Subtle Author Pill */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white text-xs">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-white/15">
                     <Sparkles className="w-3.5 h-3.5 text-gold-light" />
-                    <span className="font-semibold tracking-wider uppercase text-[11px]">
-                      {t.common.founderName} · Master Barista
+                    <span className="font-semibold tracking-wide text-[11px]">
+                      {t.common.founderName}
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-white/75">
-                    № 01/24
+                  <span className="tabular-nums font-medium text-[11px] text-white/80 bg-black/35 px-2.5 py-1 rounded-full">
+                    {siteConfig.openingHours.daily}
                   </span>
                 </div>
-              </div>
 
-              {/* Floating Architectural Hours Stamp Card */}
-              <div className="hidden sm:flex absolute -bottom-5 -left-6 z-30 bg-[#FAF7F2] px-4 py-3 rounded-xl border border-gold/30 shadow-editorial items-center gap-3">
-                <div className="px-2.5 py-1.5 rounded-lg bg-gold/15 text-gold-dark font-mono font-bold text-xs">
-                  {siteConfig.openingHours.daily}
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-espresso/55">
-                    DAILY CRAFT
-                  </span>
-                  <span className="text-xs font-semibold text-espresso">
-                    {dailyShort[locale]}
-                  </span>
+                {/* Clean Unobstructed Bottom Info */}
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <p className="text-[11px] uppercase tracking-wider text-gold-light font-semibold">
+                    {t.hero.hoursTag}
+                  </p>
+                  <p className="text-sm font-bold mt-0.5 leading-snug">
+                    {t.common.openDaily} · {t.common.dailyShort}
+                  </p>
                 </div>
               </div>
             </div>
@@ -135,7 +123,7 @@ export default function Hero({ locale }: HeroProps) {
             <p className="text-base sm:text-lg text-espresso/85 leading-relaxed font-normal">
               {t.hero.supporting}
             </p>
-            <p className="text-sm font-sans font-medium text-gold-dark flex items-center gap-2">
+            <p className="text-sm font-semibold text-gold-dark flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
               <span>{t.hero.craftNote}</span>
             </p>
@@ -147,7 +135,7 @@ export default function Hero({ locale }: HeroProps) {
               href={siteConfig.twoGisUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-widest hover:bg-gold-dark transition-colors duration-300 shadow-md group"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
             >
               <Compass className="w-4 h-4 text-gold group-hover:rotate-45 transition-transform duration-300" />
               <span>{t.hero.ctaRoute}</span>
@@ -156,7 +144,7 @@ export default function Hero({ locale }: HeroProps) {
 
             <Link
               href={`/${locale}/story`}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-xs uppercase tracking-widest hover:border-gold hover:text-gold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-xs uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
             >
               <span>{t.hero.ctaStory}</span>
             </Link>

@@ -82,12 +82,9 @@ export default function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs sm:text-sm tracking-widest text-gold-light">
-            [ {String(currentIndex + 1).padStart(2, "0")} /{" "}
-            {String(items.length).padStart(2, "0")} ]
-          </span>
-          <span className="hidden sm:inline text-xs font-mono uppercase text-white/40 tracking-wider">
-            · {currentItem.category}
+          <span className="tabular-nums text-xs sm:text-sm font-semibold tracking-widest text-gold-light">
+            {String(currentIndex + 1).padStart(2, "0")} /{" "}
+            {String(items.length).padStart(2, "0")}
           </span>
         </div>
 

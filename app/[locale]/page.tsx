@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Locale } from "@/content/translations";
 import Hero from "@/components/hero";
 import Founder from "@/components/founder";
-import Culture from "@/components/culture";
 import Gallery from "@/components/gallery";
 import TrainingTeaser from "@/components/training-teaser";
 import Reviews from "@/components/reviews";
@@ -37,7 +36,6 @@ export default async function HomePage({ params }: PageProps) {
     <>
       <Hero locale={currentLocale} />
       <Founder locale={currentLocale} />
-      <Culture locale={currentLocale} />
       <Gallery locale={currentLocale} />
       <TrainingTeaser locale={currentLocale} />
       <Reviews locale={currentLocale} />
