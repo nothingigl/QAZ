@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig, getWhatsAppLink } from "@/content/site";
-import { X, MessageCircle, Compass, Clock, MapPin } from "lucide-react";
+import { X, MessageCircle, Compass, Clock, MapPin, Gift, ArrowUpRight } from "lucide-react";
 import { Instagram } from "@/components/icons";
 
 interface DrawerProps {
@@ -123,6 +123,17 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
 
           {/* Action Buttons */}
           <div className="space-y-2.5 pt-2">
+            <a
+              href={siteConfig.promoAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-gold via-gold-light to-gold hover:brightness-105 text-espresso text-xs font-extrabold tracking-wider uppercase transition-all shadow-md ring-1 ring-gold-dark/25"
+            >
+              <Gift className="w-4 h-4 text-espresso flex-shrink-0" />
+              <span>{t.common.promoCta}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-espresso/80 flex-shrink-0" />
+            </a>
+
             <div className="grid grid-cols-2 gap-2.5">
               <a
                 href={siteConfig.twoGisUrl}

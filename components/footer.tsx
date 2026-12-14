@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig } from "@/content/site";
-import { Compass, MapPin, ArrowUp } from "lucide-react";
+import { Compass, MapPin, ArrowUp, Gift } from "lucide-react";
 import { Instagram } from "@/components/icons";
 
 interface FooterProps {
@@ -149,6 +149,16 @@ export default function Footer({ locale }: FooterProps) {
               >
                 <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
                 <span className="truncate">Google Maps</span>
+              </a>
+
+              <a
+                href={siteConfig.promoAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 pt-1 text-gold-light hover:text-gold font-semibold transition-colors"
+              >
+                <Gift className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="truncate">{t.common.promoCta}</span>
               </a>
             </div>
 

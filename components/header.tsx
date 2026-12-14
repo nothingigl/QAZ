@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig } from "@/content/site";
-import { Menu, Globe, ChevronDown, Compass, MapPin } from "lucide-react";
+import { Menu, Globe, ChevronDown, Compass, MapPin, Gift } from "lucide-react";
 import Drawer from "./drawer";
 
 interface HeaderProps {
@@ -128,7 +128,7 @@ export default function Header({ locale }: HeaderProps) {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-8 text-[13px] uppercase tracking-wider font-semibold text-espresso/80">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] uppercase tracking-wider font-semibold text-espresso/80">
             <Link href={`/${locale}`} className={navLinkClass(isHome)}>
               {t.nav.home}
             </Link>
@@ -149,13 +149,23 @@ export default function Header({ locale }: HeaderProps) {
             </Link>
           </nav>
 
-          {/* Right Actions: 2GIS, Google Maps, Language Switcher, Drawer Trigger */}
+          {/* Right Actions: Promo 5+1, 2GIS, Google Maps, Language Switcher, Drawer Trigger */}
           <div className="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 flex-shrink-0">
+            <a
+              href={siteConfig.promoAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-gold to-gold-light hover:brightness-105 text-espresso text-[10px] sm:text-xs font-extrabold uppercase tracking-wider shadow-sm border border-gold-dark/25 transition-all whitespace-nowrap flex-shrink-0"
+            >
+              <Gift className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-espresso flex-shrink-0" />
+              <span>{t.common.promoCta}</span>
+            </a>
+
             <a
               href={siteConfig.twoGisUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
             >
               <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
               <span>2GIS</span>
@@ -165,7 +175,7 @@ export default function Header({ locale }: HeaderProps) {
               href={siteConfig.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
             >
               <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
               <span>Google Maps</span>

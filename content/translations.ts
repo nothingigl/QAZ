@@ -22,6 +22,7 @@ export interface Translations {
     close: string;
     next: string;
     prev: string;
+    promoCta: string;
   };
   nav: {
     home: string;
@@ -179,6 +180,7 @@ export const translations: Record<Locale, Translations> = {
       close: "Закрыть",
       next: "Дальше",
       prev: "Назад",
+      promoCta: "Акция 5+1",
     },
     nav: {
       home: "Главная",
@@ -379,6 +381,7 @@ export const translations: Record<Locale, Translations> = {
       close: "Жабу",
       next: "Келесі",
       prev: "Алдыңғы",
+      promoCta: "Акция 5+1",
     },
     nav: {
       home: "Басты бет",
@@ -579,6 +582,7 @@ export const translations: Record<Locale, Translations> = {
       close: "Close",
       next: "Next",
       prev: "Previous",
+      promoCta: "5+1 Promo",
     },
     nav: {
       home: "Home",
@@ -779,6 +783,7 @@ export const translations: Record<Locale, Translations> = {
       close: "Kapat",
       next: "İleri",
       prev: "Geri",
+      promoCta: "5+1 Kampanya",
     },
     nav: {
       home: "Ana Sayfa",

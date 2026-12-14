@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig } from "@/content/site";
-import { Compass, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
+import { Compass, MapPin, Sparkles, ArrowUpRight, Gift } from "lucide-react";
 
 interface HeroProps {
   locale: Locale;
@@ -81,6 +81,17 @@ export default function Hero({ locale }: HeroProps) {
             </div>
 
             <div className="space-y-2.5">
+              <a
+                href={siteConfig.promoAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold hover:brightness-105 text-espresso font-extrabold text-xs uppercase tracking-wider shadow-lg ring-1 ring-gold-dark/25 transition-all active:scale-[0.99]"
+              >
+                <Gift className="w-4 h-4 text-espresso flex-shrink-0" />
+                <span>{t.common.promoCta}</span>
+                <ArrowUpRight className="w-4 h-4 text-espresso/80 flex-shrink-0" />
+              </a>
+
               <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href={siteConfig.twoGisUrl}
@@ -138,6 +149,17 @@ export default function Hero({ locale }: HeroProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={siteConfig.promoAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold hover:brightness-105 text-espresso font-extrabold text-xs uppercase tracking-wider shadow-lg ring-1 ring-gold-dark/25 transition-all duration-300 group"
+              >
+                <Gift className="w-4 h-4 text-espresso flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <span>{t.common.promoCta}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-espresso/80 flex-shrink-0" />
+              </a>
+
               <a
                 href={siteConfig.twoGisUrl}
                 target="_blank"
