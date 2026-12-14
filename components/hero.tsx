@@ -13,7 +13,7 @@ export default function Hero({ locale }: HeroProps) {
   const t = translations[locale];
 
   return (
-    <section className="relative bg-[#F5F0E7] pt-20 pb-10 sm:pt-24 sm:pb-14 md:pt-32 md:pb-20 lg:min-h-[92vh] lg:flex lg:items-center overflow-hidden">
+    <section className="relative bg-[#F5F0E7] pt-16 pb-10 sm:pt-20 sm:pb-14 md:pt-24 md:pb-8 md:min-h-[100svh] md:flex md:items-center overflow-hidden">
       {/* Subtle Warm Radial Glow (Zero GPU blur cost) */}
       <div
         aria-hidden="true"
@@ -25,56 +25,62 @@ export default function Hero({ locale }: HeroProps) {
       />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12 w-full">
-        {/* ================= MOBILE EDITORIAL HERO (Layered Headline + Overlapping Portrait) ================= */}
+        {/* ================= MOBILE EDITORIAL HERO (Centered Headline + Framed Portrait, No Overlap) ================= */}
         <div className="md:hidden flex flex-col">
-          {/* Giant Magazine Headline */}
-          <div className="select-none pointer-events-none">
-            <h1 className="font-extrabold tracking-tight text-espresso uppercase leading-[0.93] text-[13vw] sm:text-[11.5vw]">
-              <span className="block text-espresso/95">
-                {t.hero.headlinePart1}
-              </span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-espresso via-espresso to-gold-dark">
-                {t.hero.headlinePart2}
-              </span>
-            </h1>
-          </div>
+          <div className="min-h-[calc(100svh-8.5rem)] flex flex-col items-center justify-center gap-5 sm:gap-6 py-4">
+            {/* Centered Display Headline cleanly above the photo */}
+            <div className="w-full text-center">
+              <h1 className="font-extrabold tracking-tight text-espresso uppercase leading-[1.03] text-[clamp(1.75rem,8.4vw,2.65rem)]">
+                <span className="block text-espresso/95">
+                  {t.hero.headlinePart1}
+                </span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-espresso via-espresso to-gold-dark">
+                  {t.hero.headlinePart2}
+                </span>
+              </h1>
+            </div>
 
-          {/* Overlapping Minimalist Portrait Photo (Matches reference Image 3) */}
-          <div className="relative -mt-6 sm:-mt-9 w-[86%] max-w-[350px] mx-auto z-20">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#FAF7F2] shadow-2xl bg-[#E5DDD0]">
-              <Image
-                src="/images/hero/hero-latte-art.jpg"
-                alt="QAZBEK'S COFFEE — Латте-арт"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 86vw, 350px"
-                priority
-                quality={82}
+            {/* Centered Framed Portrait Photo (Zero overlap with headline) */}
+            <div className="relative w-[82%] max-w-[330px] mx-auto">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2.5 rounded-3xl border border-gold/25 pointer-events-none"
               />
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#FAF7F2] shadow-2xl bg-[#E5DDD0]">
+                <Image
+                  src="/images/hero/hero-latte-art.jpg"
+                  alt="QAZBEK'S COFFEE — Латте-арт"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 82vw, 330px"
+                  priority
+                  quality={82}
+                />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-black/10 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-black/10 pointer-events-none" />
 
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <Sparkles className="w-3.5 h-3.5 text-gold-light flex-shrink-0" />
-                  <span className="font-semibold tracking-wider uppercase text-[11px] truncate">
-                    {t.common.founderName} · BARISTA
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Sparkles className="w-3.5 h-3.5 text-gold-light flex-shrink-0" />
+                    <span className="font-semibold tracking-wider uppercase text-[11px] truncate">
+                      {t.common.founderName} · BARISTA
+                    </span>
+                  </div>
+                  <span className="tabular-nums text-[10px] text-white/75 flex-shrink-0">
+                    {siteConfig.openingHours.daily}
                   </span>
                 </div>
-                <span className="tabular-nums text-[10px] text-white/75 flex-shrink-0">
-                  {siteConfig.openingHours.daily}
-                </span>
               </div>
             </div>
           </div>
 
           {/* Supporting Text + Symmetrical Action Buttons */}
-          <div className="mt-6 pt-5 border-t border-[#29241E]/10 space-y-4">
-            <div className="space-y-2">
+          <div className="mt-4 pt-6 border-t border-[#29241E]/10 space-y-4">
+            <div className="space-y-2 text-center">
               <p className="text-[14px] sm:text-[15px] text-espresso/80 leading-relaxed font-normal">
                 {t.hero.supporting}
               </p>
-              <p className="text-xs font-semibold text-gold-dark flex items-center gap-2">
+              <p className="text-xs font-semibold text-gold-dark flex items-center justify-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
                 <span>{t.hero.craftNote}</span>
               </p>
