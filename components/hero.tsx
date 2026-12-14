@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig } from "@/content/site";
-import { Compass, Sparkles, ArrowUpRight } from "lucide-react";
+import { Compass, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
 
 interface HeroProps {
   locale: Locale;
@@ -80,20 +80,32 @@ export default function Hero({ locale }: HeroProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <a
-                href={siteConfig.twoGisUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-[11px] uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-md"
-              >
-                <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
-                <span className="truncate">{t.hero.ctaRoute}</span>
-              </a>
+            <div className="space-y-2.5">
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={siteConfig.twoGisUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-[11px] uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-md"
+                >
+                  <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                  <span className="truncate">{t.hero.ctaRoute}</span>
+                </a>
+
+                <a
+                  href={siteConfig.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-[11px] uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-md"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                  <span className="truncate">{t.hero.ctaGoogleMaps}</span>
+                </a>
+              </div>
 
               <Link
                 href={`/${locale}/story`}
-                className="inline-flex items-center justify-center px-3.5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-[11px] uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
+                className="w-full inline-flex items-center justify-center px-3.5 py-3 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-[11px] uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
               >
                 <span className="truncate">{t.hero.ctaStory}</span>
               </Link>
@@ -125,21 +137,32 @@ export default function Hero({ locale }: HeroProps) {
               <span>{t.hero.craftNote}</span>
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={siteConfig.twoGisUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
               >
                 <Compass className="w-4 h-4 text-gold flex-shrink-0 group-hover:rotate-45 transition-transform duration-300" />
                 <span>{t.hero.ctaRoute}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-gold/80 flex-shrink-0" />
               </a>
 
+              <a
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
+              >
+                <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
+                <span>{t.hero.ctaGoogleMaps}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-gold/80 flex-shrink-0" />
+              </a>
+
               <Link
                 href={`/${locale}/story`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-xs uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-xs uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
               >
                 <span>{t.hero.ctaStory}</span>
               </Link>

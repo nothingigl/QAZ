@@ -177,15 +177,25 @@ export default function Contacts({ locale }: ContactsProps) {
                     {t.contacts.mapNotice}
                   </p>
 
-                  <div className="pt-1">
+                  <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                     <a
                       href={siteConfig.twoGisUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gold hover:bg-gold-light text-espresso font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
+                      className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-gold hover:bg-gold-light text-espresso font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
                     >
-                      <Compass className="w-4 h-4" />
-                      <span>{t.contacts.openTwoGis}</span>
+                      <Compass className="w-4 h-4 flex-shrink-0" />
+                      <span className="truncate">{t.contacts.openTwoGis}</span>
+                    </a>
+
+                    <a
+                      href={siteConfig.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-white/10 hover:bg-gold text-white hover:text-espresso border border-gold/45 font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
+                    >
+                      <MapPin className="w-4 h-4 text-gold group-hover:text-espresso transition-colors flex-shrink-0" />
+                      <span className="truncate">{t.contacts.openGoogleMaps}</span>
                     </a>
                   </div>
                 </div>

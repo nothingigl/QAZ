@@ -57,16 +57,27 @@ export default function Reviews({ locale }: ReviewsProps) {
                   </div>
                 </div>
 
-                <div>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                   <a
                     href={siteConfig.twoGisUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] text-xs font-semibold uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] text-xs font-semibold uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-sm"
                   >
-                    <Compass className="w-4 h-4 text-gold" />
+                    <Compass className="w-4 h-4 text-gold flex-shrink-0" />
                     <span>{t.reviews.twoGisAction}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
+                  </a>
+
+                  <a
+                    href={siteConfig.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#FAF7F2] border border-espresso/20 text-espresso text-xs font-semibold uppercase tracking-wider hover:border-gold hover:text-gold-dark transition-colors shadow-sm"
+                  >
+                    <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
+                    <span>{t.reviews.googleMapsAction}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
                   </a>
                 </div>
               </div>

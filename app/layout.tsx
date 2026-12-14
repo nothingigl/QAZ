@@ -17,11 +17,13 @@ export const metadata: Metadata = {
   keywords: [
     "Qazbek's Coffee",
     "Казыбек кофе",
+    "кофейня Туркестан",
     "кофейня Казахстан",
     "спешелти кофе",
     "обучение бариста",
     "латте арт",
     "2GIS",
+    "Google Maps",
   ],
   authors: [{ name: "Қазыбек" }],
   openGraph: {

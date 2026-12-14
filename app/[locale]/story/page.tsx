@@ -11,6 +11,7 @@ import {
   Heart,
   Award,
   Compass,
+  MapPin,
 } from "lucide-react";
 import { Instagram } from "@/components/icons";
 import Reveal from "@/components/reveal";
@@ -78,12 +79,12 @@ export default async function StoryPage({ params }: StoryPageProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
               <a
                 href={siteConfig.instagram.founder}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 rounded-full bg-espresso text-[#FAF7F2] text-[11px] sm:text-xs font-semibold uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-sm"
+                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] text-[11px] sm:text-xs font-semibold uppercase tracking-wider hover:bg-gold-dark transition-colors shadow-sm"
               >
                 <Instagram className="w-3.5 h-3.5 text-gold flex-shrink-0" />
                 <span className="truncate">@barista_kazybek</span>
@@ -93,10 +94,20 @@ export default async function StoryPage({ params }: StoryPageProps) {
                 href={siteConfig.twoGisUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso text-[11px] sm:text-xs font-semibold uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso text-[11px] sm:text-xs font-semibold uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
               >
                 <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
                 <span className="truncate">{t.hero.ctaRoute}</span>
+              </a>
+
+              <a
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso text-[11px] sm:text-xs font-semibold uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"
+              >
+                <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="truncate">{t.hero.ctaGoogleMaps}</span>
               </a>
             </div>
           </div>

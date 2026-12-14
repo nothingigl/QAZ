@@ -36,6 +36,7 @@ export interface Translations {
     headlinePart2: string;
     supporting: string;
     ctaRoute: string;
+    ctaGoogleMaps: string;
     ctaStory: string;
     craftNote: string;
     statusOpen: string;
@@ -87,6 +88,7 @@ export interface Translations {
     verifiedTag: string;
     notice: string;
     twoGisAction: string;
+    googleMapsAction: string;
   };
   contacts: {
     sectionNum: string;
@@ -102,6 +104,7 @@ export interface Translations {
     mapNotice: string;
     routeCta: string;
     openTwoGis: string;
+    openGoogleMaps: string;
   };
   footer: {
     quote: string;
@@ -191,6 +194,7 @@ export const translations: Record<Locale, Translations> = {
       supporting:
         "Сюда заходят не на бегу — сюда заходят выдохнуть. За тёплым капучино с утра, тихой паузой с книгой днём и живым разговором у барной стойки вечером.",
       ctaRoute: "Маршрут в 2GIS",
+      ctaGoogleMaps: "Google Maps",
       ctaStory: "История Қазыбека",
       craftNote: "Қазыбек сам стоит за кофемашиной и варит ваш кофе",
       statusOpen: "Открыто сейчас · до 22:00",
@@ -255,8 +259,9 @@ export const translations: Record<Locale, Translations> = {
         "Лучшая рекомендация — люди, которые возвращаются за своей утренней чашкой снова и снова.",
       verifiedTag: "Честные оценки гостей",
       notice:
-        "Мы не придумываем красивые отзывы для сайта. Настоящие оценки и впечатления наших гостей всегда открыты в 2GIS.",
-      twoGisAction: "Открыть отзывы в 2GIS",
+        "Мы не придумываем красивые отзывы для сайта. Настоящие оценки и впечатления наших гостей всегда открыты в 2GIS и Google Maps.",
+      twoGisAction: "Отзывы в 2GIS",
+      googleMapsAction: "Отзывы в Google Maps",
     },
     contacts: {
       sectionNum: "05",
@@ -269,11 +274,12 @@ export const translations: Record<Locale, Translations> = {
       phoneLabel: "Телефон и WhatsApp",
       whatsAppChat: "Написать в WhatsApp",
       instaLabel: "Наш Instagram",
-      mapBadge: "Мы на карте 2GIS",
+      mapBadge: "Мы в 2GIS и Google Maps",
       mapNotice:
-        "Нажмите кнопку ниже — 2GIS сразу построит удобный маршрут пешком или на машине прямо до нашей двери.",
+        "Выберите удобную карту — 2GIS или Google Maps сразу построит маршрут пешком или на машине прямо до нашей двери.",
       routeCta: "Построить маршрут в 2GIS",
-      openTwoGis: "Открыть точку в 2GIS",
+      openTwoGis: "Открыть в 2GIS",
+      openGoogleMaps: "Открыть в Google Maps",
     },
     footer: {
       quote: "«Искусство в каждой чашке.»",
@@ -388,6 +394,7 @@ export const translations: Record<Locale, Translations> = {
       supporting:
         "Бұл жерге жай ғана кофе ішіп кету үшін емес, тыныс алып, сәл дамылдау үшін келеді. Таңертең қою капучино, түсте кітаппен тыныш сәт, кешке бар басындағы жылы әңгіме.",
       ctaRoute: "2GIS арқылы бағыт",
+      ctaGoogleMaps: "Google Maps",
       ctaStory: "Қазыбектің тарихы",
       craftNote: "Қазыбек кофемашина басында өзі тұрып, әр кесені қолмен дайындайды",
       statusOpen: "Қазір ашық · 22:00-ге дейін",
@@ -452,8 +459,9 @@ export const translations: Record<Locale, Translations> = {
         "Ең үлкен баға — таңғы кофесі үшін бізге қайта-қайта оралатын қонақтарымыз.",
       verifiedTag: "Қонақтардың шынайы бағасы",
       notice:
-        "Сайтқа ойдан шығарылған пікір жазбаймыз. Қонақтарымыздың нақты әсері мен бағаларын кез келген уақытта 2GIS-тен оқи аласыз.",
-      twoGisAction: "2GIS-тегі пікірлерді ашу",
+        "Сайтқа ойдан шығарылған пікір жазбаймыз. Қонақтарымыздың нақты әсері мен бағаларын кез келген уақытта 2GIS пен Google Maps-тен оқи аласыз.",
+      twoGisAction: "2GIS пікірлері",
+      googleMapsAction: "Google Maps пікірлері",
     },
     contacts: {
       sectionNum: "05",
@@ -466,11 +474,12 @@ export const translations: Record<Locale, Translations> = {
       phoneLabel: "Телефон және WhatsApp",
       whatsAppChat: "WhatsApp-қа жазу",
       instaLabel: "Біздің Instagram",
-      mapBadge: "2GIS картасындамыз",
+      mapBadge: "2GIS пен Google Maps-теміз",
       mapNotice:
-        "Төмендегі батырманы бассаңыз, 2GIS жаяу не көлікпен дәл есігімізге дейін ең оңай жолды көрсетеді.",
+        "Өзіңізге ыңғайлы картаны таңдаңыз — 2GIS немесе Google Maps жаяу не көлікпен дәл есігімізге дейін жол көрсетеді.",
       routeCta: "2GIS арқылы бағыт алу",
       openTwoGis: "2GIS-те ашу",
+      openGoogleMaps: "Google Maps-те ашу",
     },
     footer: {
       quote: "«Әр кеседегі өнер.»",
@@ -585,6 +594,7 @@ export const translations: Record<Locale, Translations> = {
       supporting:
         "A place you step into to catch your breath. Come for a velvety morning cappuccino, a quiet chapter with a book at noon, or an unhurried chat across the bar in the evening.",
       ctaRoute: "Route in 2GIS",
+      ctaGoogleMaps: "Google Maps",
       ctaStory: "Qazybek’s Story",
       craftNote: "Qazybek stands behind the machine and brews your cup himself",
       statusOpen: "Open now · until 22:00",
@@ -649,8 +659,9 @@ export const translations: Record<Locale, Translations> = {
         "The best compliment is seeing familiar faces return for their morning cup day after day.",
       verifiedTag: "Honest guest feedback",
       notice:
-        "We never invent reviews for our website. You can read real ratings and unfiltered comments from our guests directly on 2GIS.",
-      twoGisAction: "Read reviews on 2GIS",
+        "We never invent reviews for our website. You can read real ratings and unfiltered comments from our guests directly on 2GIS and Google Maps.",
+      twoGisAction: "Reviews on 2GIS",
+      googleMapsAction: "Reviews on Google Maps",
     },
     contacts: {
       sectionNum: "05",
@@ -663,11 +674,12 @@ export const translations: Record<Locale, Translations> = {
       phoneLabel: "Phone & WhatsApp",
       whatsAppChat: "Chat on WhatsApp",
       instaLabel: "Our Instagram",
-      mapBadge: "Find us on 2GIS",
+      mapBadge: "Find us on 2GIS & Google Maps",
       mapNotice:
-        "Tap below and 2GIS will guide you on foot or by car straight to our front door.",
+        "Choose your preferred map — 2GIS or Google Maps will guide you on foot or by car straight to our front door.",
       routeCta: "Get directions in 2GIS",
       openTwoGis: "Open in 2GIS",
+      openGoogleMaps: "Open in Google Maps",
     },
     footer: {
       quote: "“Art in every cup.”",
@@ -782,6 +794,7 @@ export const translations: Record<Locale, Translations> = {
       supporting:
         "Koşturmacadan sıyrılıp derin bir nefes almak için uğrayacağınız sıcak bir durak. Sabah yumuşak bir kapuçino, öğlen kitapla dingin bir mola, akşam bar başında samimi bir sohbet.",
       ctaRoute: "2GIS Yol Tarifi",
+      ctaGoogleMaps: "Google Maps",
       ctaStory: "Qazybek’in Hikayesi",
       craftNote: "Qazybek makinenin başında durur ve kahvenizi bizzat hazırlar",
       statusOpen: "Şu an açık · 22:00’ye kadar",
@@ -846,8 +859,9 @@ export const translations: Record<Locale, Translations> = {
         "En güzel övgü, sabah kahvesi için kapımızı tekrar tekrar çalan tanıdık yüzler.",
       verifiedTag: "Gerçek misafir değerlendirmeleri",
       notice:
-        "Siteye kurgu yorum yazmıyoruz. Misafirlerimizin samimi düşüncelerini ve puanlarını doğrudan 2GIS üzerinde görebilirsiniz.",
-      twoGisAction: "2GIS yorumlarını aç",
+        "Siteye kurgu yorum yazmıyoruz. Misafirlerimizin samimi düşüncelerini ve puanlarını doğrudan 2GIS ve Google Maps üzerinde görebilirsiniz.",
+      twoGisAction: "2GIS yorumları",
+      googleMapsAction: "Google Maps yorumları",
     },
     contacts: {
       sectionNum: "05",
@@ -860,11 +874,12 @@ export const translations: Record<Locale, Translations> = {
       phoneLabel: "Telefon ve WhatsApp",
       whatsAppChat: "WhatsApp’tan yazın",
       instaLabel: "Instagram hesabımız",
-      mapBadge: "2GIS haritasındayız",
+      mapBadge: "2GIS ve Google Maps’teyiz",
       mapNotice:
-        "Aşağıdaki düğmeye dokunun, 2GIS sizi yürüyerek veya araçla doğrudan kapımıza kadar getirsin.",
+        "Size uygun haritayı seçin — 2GIS veya Google Maps sizi yürüyerek ya da araçla doğrudan kapımıza kadar getirsin.",
       routeCta: "2GIS ile yol tarifi al",
       openTwoGis: "2GIS’te aç",
+      openGoogleMaps: "Google Maps’te aç",
     },
     footer: {
       quote: "“Her fincanda sanat.”",

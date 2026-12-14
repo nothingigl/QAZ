@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig } from "@/content/site";
-import { Compass, ArrowUp } from "lucide-react";
+import { Compass, MapPin, ArrowUp } from "lucide-react";
 import { Instagram } from "@/components/icons";
 
 interface FooterProps {
@@ -139,6 +139,16 @@ export default function Footer({ locale }: FooterProps) {
               >
                 <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
                 <span className="truncate">2GIS</span>
+              </a>
+
+              <a
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-gold transition-colors"
+              >
+                <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <span className="truncate">Google Maps</span>
               </a>
             </div>
 

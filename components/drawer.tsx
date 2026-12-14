@@ -122,22 +122,34 @@ export default function Drawer({ isOpen, onClose, locale }: DrawerProps) {
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-2 gap-3 pt-2">
-            <a
-              href={siteConfig.twoGisUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-espresso text-[#FAF7F2] text-xs font-semibold tracking-wider uppercase hover:bg-espresso-light transition-colors shadow-sm"
-            >
-              <Compass className="w-4 h-4 text-gold" />
-              <span>2GIS</span>
-            </a>
+          <div className="space-y-2.5 pt-2">
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={siteConfig.twoGisUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-espresso text-[#FAF7F2] text-xs font-semibold tracking-wider uppercase hover:bg-espresso-light transition-colors shadow-sm"
+              >
+                <Compass className="w-4 h-4 text-gold flex-shrink-0" />
+                <span>2GIS</span>
+              </a>
+
+              <a
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-espresso text-[#FAF7F2] text-xs font-semibold tracking-wider uppercase hover:bg-espresso-light transition-colors shadow-sm"
+              >
+                <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
+                <span className="truncate">Google Maps</span>
+              </a>
+            </div>
 
             <a
               href={getWhatsAppLink(locale)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] text-white text-xs font-semibold tracking-wider uppercase hover:brightness-105 transition-colors shadow-sm"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] text-white text-xs font-semibold tracking-wider uppercase hover:brightness-105 transition-colors shadow-sm"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp</span>

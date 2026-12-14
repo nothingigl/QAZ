@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Locale, translations } from "@/content/translations";
 import { siteConfig } from "@/content/site";
-import { Menu, Globe, ChevronDown, Compass } from "lucide-react";
+import { Menu, Globe, ChevronDown, Compass, MapPin } from "lucide-react";
 import Drawer from "./drawer";
 
 interface HeaderProps {
@@ -128,7 +128,7 @@ export default function Header({ locale }: HeaderProps) {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8 text-[13px] uppercase tracking-wider font-semibold text-espresso/80">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8 text-[13px] uppercase tracking-wider font-semibold text-espresso/80">
             <Link href={`/${locale}`} className={navLinkClass(isHome)}>
               {t.nav.home}
             </Link>
@@ -149,16 +149,26 @@ export default function Header({ locale }: HeaderProps) {
             </Link>
           </nav>
 
-          {/* Right Actions: 2GIS, Language Switcher, Drawer Trigger */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3.5 flex-shrink-0">
+          {/* Right Actions: 2GIS, Google Maps, Language Switcher, Drawer Trigger */}
+          <div className="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 flex-shrink-0">
             <a
               href={siteConfig.twoGisUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
             >
-              <Compass className="w-3.5 h-3.5 text-gold" />
+              <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
               <span>2GIS</span>
+            </a>
+
+            <a
+              href={siteConfig.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
+            >
+              <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+              <span>Google Maps</span>
             </a>
 
             {/* Compact Language Selector */}
