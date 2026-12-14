@@ -160,28 +160,6 @@ export default function Hero({ locale }: HeroProps) {
                 <ArrowUpRight className="w-3.5 h-3.5 text-espresso/80 flex-shrink-0" />
               </a>
 
-              <a
-                href={siteConfig.twoGisUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
-              >
-                <Compass className="w-4 h-4 text-gold flex-shrink-0 group-hover:rotate-45 transition-transform duration-300" />
-                <span>{t.hero.ctaRoute}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-gold/80 flex-shrink-0" />
-              </a>
-
-              <a
-                href={siteConfig.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-espresso text-[#FAF7F2] font-semibold text-xs uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 shadow-md group"
-              >
-                <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
-                <span>{t.hero.ctaGoogleMaps}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-gold/80 flex-shrink-0" />
-              </a>
-
               <Link
                 href={`/${locale}/story`}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#FAF7F2] border border-[#29241E]/15 text-espresso font-semibold text-xs uppercase tracking-wider hover:border-gold hover:text-gold transition-colors"

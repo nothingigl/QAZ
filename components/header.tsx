@@ -100,14 +100,14 @@ export default function Header({ locale }: HeaderProps) {
             : "bg-transparent py-2.5 md:py-5"
         }`}
       >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between gap-2">
-          {/* Logo & Brand Wordmark (Compact on mobile, full on desktop) */}
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 md:px-10 lg:px-6 xl:px-12 flex items-center justify-between gap-2 lg:gap-3">
+          {/* Logo & Brand Wordmark (Always visible and never truncated) */}
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-2 md:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full min-w-0"
+            className="flex items-center gap-1.5 sm:gap-2.5 xl:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full flex-shrink-0"
             aria-label="QAZBEK'S COFFEE"
           >
-            <div className="relative w-8 h-8 md:w-11 md:h-11 rounded-full overflow-hidden border border-gold/40 shadow-sm transition-transform duration-300 group-hover:scale-105 bg-cream-200 flex-shrink-0">
+            <div className="relative w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 xl:w-11 xl:h-11 rounded-full overflow-hidden border border-gold/40 shadow-sm transition-transform duration-300 group-hover:scale-105 bg-cream-200 flex-shrink-0">
               <Image
                 src="/images/logo.jpg"
                 alt="QAZBEK'S COFFEE Logo"
@@ -117,18 +117,18 @@ export default function Header({ locale }: HeaderProps) {
                 priority
               />
             </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-extrabold text-[13px] sm:text-sm md:text-lg tracking-wide text-espresso uppercase leading-tight group-hover:text-gold transition-colors truncate">
+            <div className="flex flex-col">
+              <span className="font-extrabold text-[11px] sm:text-sm md:text-base lg:text-[15px] xl:text-lg tracking-normal sm:tracking-wide text-espresso uppercase leading-tight group-hover:text-gold transition-colors whitespace-nowrap">
                 QAZBEK’S COFFEE
               </span>
-              <span className="text-[9px] md:text-[10px] tracking-widest text-[#29241E]/60 uppercase font-medium truncate">
+              <span className="text-[7.5px] sm:text-[9px] md:text-[10px] tracking-[0.04em] sm:tracking-wider xl:tracking-widest text-[#29241E]/60 uppercase font-medium whitespace-nowrap">
                 {t.common.brandSubtitle}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] uppercase tracking-wider font-semibold text-espresso/80">
+          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-[11px] xl:text-[13px] uppercase tracking-wide xl:tracking-wider font-semibold text-espresso/80 whitespace-nowrap">
             <Link href={`/${locale}`} className={navLinkClass(isHome)}>
               {t.nav.home}
             </Link>
@@ -149,13 +149,13 @@ export default function Header({ locale }: HeaderProps) {
             </Link>
           </nav>
 
-          {/* Right Actions: Promo 5+1, 2GIS, Google Maps, Language Switcher, Drawer Trigger */}
-          <div className="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 flex-shrink-0">
+          {/* Right Actions: Promo 5+1 (mobile only), 2GIS, Google Maps, Language Switcher, Drawer Trigger */}
+          <div className="flex items-center gap-1 sm:gap-2 xl:gap-2.5 flex-shrink-0">
             <a
               href={siteConfig.promoAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-gold to-gold-light hover:brightness-105 text-espresso text-[10px] sm:text-xs font-extrabold uppercase tracking-wider shadow-sm border border-gold-dark/25 transition-all whitespace-nowrap flex-shrink-0"
+              className="inline-flex md:hidden items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-gold to-gold-light hover:brightness-105 text-espresso text-[9.5px] sm:text-xs font-extrabold uppercase tracking-tight sm:tracking-wider shadow-sm border border-gold-dark/25 transition-all whitespace-nowrap flex-shrink-0"
             >
               <Gift className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-espresso flex-shrink-0" />
               <span>{t.common.promoCta}</span>
@@ -165,7 +165,7 @@ export default function Header({ locale }: HeaderProps) {
               href={siteConfig.twoGisUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full border border-gold/40 text-[11px] xl:text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
             >
               <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
               <span>2GIS</span>
@@ -175,7 +175,7 @@ export default function Header({ locale }: HeaderProps) {
               href={siteConfig.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full border border-gold/40 text-[11px] xl:text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-gold/10 hover:border-gold transition-colors whitespace-nowrap"
             >
               <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
               <span>Google Maps</span>
@@ -186,7 +186,7 @@ export default function Header({ locale }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center gap-1 md:gap-1.5 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full bg-cream-200/75 hover:bg-cream-200 text-espresso text-[11px] md:text-xs font-semibold tracking-wider transition-colors border border-[#29241E]/10"
+                className="flex items-center gap-0.5 sm:gap-1 md:gap-1.5 px-1.5 sm:px-2.5 xl:px-3 py-1 md:py-1.5 rounded-full bg-cream-200/75 hover:bg-cream-200 text-espresso text-[10px] sm:text-[11px] md:text-xs font-semibold tracking-wider transition-colors border border-[#29241E]/10"
                 aria-expanded={langMenuOpen}
                 aria-label="Select Language"
               >
@@ -232,7 +232,7 @@ export default function Header({ locale }: HeaderProps) {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="p-1.5 md:p-2 rounded-full hover:bg-cream-200/70 text-espresso transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="p-1 sm:p-1.5 md:p-2 rounded-full hover:bg-cream-200/70 text-espresso transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               aria-label="Open Navigation Drawer"
             >
               <Menu className="w-5 h-5 md:w-6 md:h-6 text-espresso" />
